@@ -5,10 +5,10 @@ import {
   ChevronRight,
   Expand,
   Grid2x2,
+  Image as ImageIcon,
   Layers,
   Pause,
   Play,
-  Sparkles,
   X,
 } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
@@ -119,7 +119,7 @@ export default function GallerySection() {
                       : 'text-muted hover:text-ink'
                   }`}
                 >
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  <ImageIcon className="h-3 w-3" aria-hidden="true" />
                   Showcase
                 </button>
                 <button

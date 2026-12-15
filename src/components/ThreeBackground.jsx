@@ -48,19 +48,19 @@ export default function ThreeBackground() {
       container.appendChild(renderer.domElement);
 
       // Studio lighting for obsidian wave & gold highlights
-      const ambientLight = new THREE.AmbientLight(0xfdfcf8, 0.4);
+      const ambientLight = new THREE.AmbientLight(0xfdfcf8, 0.55);
       scene.add(ambientLight);
 
-      const goldKeyLight = new THREE.DirectionalLight(0xd4af37, 2.4);
+      const goldKeyLight = new THREE.DirectionalLight(0xd4af37, 3.4);
       goldKeyLight.position.set(5, 6, 4);
       scene.add(goldKeyLight);
 
-      const warmRimLight = new THREE.PointLight(0xfdfcf8, 18, 28);
+      const warmRimLight = new THREE.PointLight(0xfdfcf8, 22, 30);
       warmRimLight.position.set(-4, 3.5, 5);
       scene.add(warmRimLight);
 
-      const bronzeUnderLight = new THREE.PointLight(0xcd7f32, 12, 24);
-      bronzeUnderLight.position.set(3, -3, 3);
+      const bronzeUnderLight = new THREE.PointLight(0xd4af37, 16, 26);
+      bronzeUnderLight.position.set(3, -2.5, 4);
       scene.add(bronzeUnderLight);
 
       // Sculpted 3D Obsidian Silk / Architectural Topographic Wave
@@ -72,14 +72,14 @@ export default function ThreeBackground() {
       basePositions.set(posAttr.array);
 
       const silkMat = new THREE.MeshStandardMaterial({
-        color: 0x141417,
-        metalness: 0.72,
-        roughness: 0.34,
+        color: 0x18181c,
+        metalness: 0.78,
+        roughness: 0.28,
         side: THREE.DoubleSide,
       });
       const silkMesh = new THREE.Mesh(planeGeo, silkMat);
       silkMesh.rotation.x = -Math.PI / 2.65;
-      silkMesh.position.set(0, -1.65, -1.2);
+      silkMesh.position.set(0, -1.55, -1.2);
       scene.add(silkMesh);
       disposables.push(planeGeo, silkMat);
 
@@ -88,7 +88,7 @@ export default function ThreeBackground() {
         color: 0xd4af37,
         wireframe: true,
         transparent: true,
-        opacity: 0.085,
+        opacity: 0.14,
       });
       const wireMesh = new THREE.Mesh(planeGeo, wireMat);
       wireMesh.position.copy(silkMesh.position);

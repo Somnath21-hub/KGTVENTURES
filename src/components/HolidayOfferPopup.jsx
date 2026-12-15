@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Check, Copy, Gift, Snowflake, Sparkles, X } from 'lucide-react';
+import { Check, Copy, Gift, Snowflake, X } from 'lucide-react';
 
 /**
  * Centered festive Christmas offer modal ("30% Off" with code KGT30).
@@ -71,10 +71,6 @@ export default function HolidayOfferPopup({ visible, onClose }) {
             <Snowflake
               aria-hidden="true"
               className="pointer-events-none absolute bottom-16 right-5 h-9 w-9 rotate-12 text-accent/15"
-            />
-            <Sparkles
-              aria-hidden="true"
-              className="pointer-events-none absolute right-14 top-12 h-4 w-4 text-accent/30"
             />
 
             {/* Close button */}

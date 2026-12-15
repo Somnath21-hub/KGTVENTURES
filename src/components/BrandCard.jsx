@@ -36,7 +36,9 @@ export default function BrandCard({ brand, headingAs: HeadingTag = 'h3' }) {
             <img
               src={brand.logo}
               alt={`${brand.name} logo`}
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
+                brand.imagePosition || 'object-center'
+              }`}
             />
             <div
               aria-hidden="true"

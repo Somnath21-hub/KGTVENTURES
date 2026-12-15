@@ -45,7 +45,7 @@ export const siteConfig = {
 
   // PLACEHOLDER: Update key highlight stats
   metrics: [
-    { value: "01+", label: "Ventures in Progress" },
+    { value: "03", label: "Ventures & Counting" },
     { value: "India", label: "Rooted Craft" },
     { value: "D2C", label: "Modern Commerce" },
   ],

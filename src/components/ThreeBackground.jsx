@@ -38,11 +38,11 @@ export default function ThreeBackground() {
       camera.lookAt(0, -0.2, 0);
 
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: isDesktop,
         alpha: true,
         powerPreference: 'high-performance',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isDesktop ? 2 : 1.5));
       renderer.setSize(width, height);
       renderer.setClearColor(0x000000, 0);
       container.appendChild(renderer.domElement);

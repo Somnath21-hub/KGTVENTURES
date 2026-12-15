@@ -1,45 +1,30 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
- * GSAP ScrollTrigger fade-up reveal wrapper.
- * Respects prefers-reduced-motion automatically.
+ * Smooth scroll-triggered reveal wrapper using IntersectionObserver via Framer Motion.
+ * Ensures elements remain reliably visible when scrolling up, down, or switching routes,
+ * and respects prefers-reduced-motion automatically.
  */
 export default function Reveal({ children, delay = 0, className = '' }) {
-  const ref = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(el, {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        delay,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    }, ref);
-
-    return () => ctx.revert();
-  }, [delay]);
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
-    <div ref={ref} className={className}>
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{
+        duration: 0.55,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
       {children}
-    </div>
+    </motion.div>
   );
 }

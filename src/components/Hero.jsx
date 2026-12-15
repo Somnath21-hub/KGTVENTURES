@@ -13,59 +13,43 @@ import Button from './Button';
 export default function Hero({ ready = true }) {
   const heroRef = useRef(null);
   const deckRef = useRef(null);
-  const hasPlayedRef = useRef(false);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !heroRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.set('.hero-stagger', { y: 24, opacity: 0 });
-      gsap.set('.hero-float-card', { y: 20, scale: 0.94, opacity: 0 });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
-    if (!ready || hasPlayedRef.current || !heroRef.current) return;
+    if (!ready || !heroRef.current) return undefined;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
-      hasPlayedRef.current = true;
       gsap.set('.hero-stagger, .hero-float-card', {
         clearProps: 'all',
         opacity: 1,
       });
-      return;
+      return undefined;
     }
 
-    hasPlayedRef.current = true;
-
     const ctx = gsap.context(() => {
-      gsap.to('.hero-stagger', {
-        y: 0,
-        opacity: 1,
-        duration: 0.85,
-        stagger: 0.11,
+      gsap.from('.hero-stagger', {
+        y: 22,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
         ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'all',
       });
 
-      gsap.to('.hero-float-card', {
-        y: 0,
-        scale: 1,
-        opacity: 1,
-        duration: 0.9,
-        stagger: 0.12,
-        delay: 0.15,
+      gsap.from('.hero-float-card', {
+        y: 20,
+        scale: 0.94,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.11,
+        delay: 0.12,
         ease: 'power3.out',
-        clearProps: 'scale',
+        clearProps: 'all',
       });
 
       gsap.utils.toArray('.hero-float-card').forEach((card, index) => {
         gsap.to(card, {
-          y: index % 2 === 0 ? -9 : 9,
+          y: index % 2 === 0 ? -8 : 8,
           duration: 3.4 + index * 0.5,
           delay: 1.0,
           repeat: -1,
@@ -75,7 +59,7 @@ export default function Hero({ ready = true }) {
       });
     }, heroRef);
 
-    // Subtle interactive 3D tilt on pointer move over the hero
+    // Subtle interactive 3D tilt on pointer move over desktop hero
     const deck = deckRef.current;
     let rotXTo;
     let rotYTo;
@@ -85,7 +69,7 @@ export default function Hero({ ready = true }) {
     }
 
     const handlePointerMove = (e) => {
-      if (!deck || !rotXTo || !rotYTo) return;
+      if (!deck || !rotXTo || !rotYTo || window.innerWidth < 768) return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       rotYTo(nx * 6);
@@ -112,16 +96,16 @@ export default function Hero({ ready = true }) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[95vh] items-center overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-32"
+      className="relative z-10 flex min-h-[92vh] items-center overflow-hidden pb-16 pt-28 sm:min-h-[95vh] sm:pb-28 sm:pt-36"
     >
       {/* Subtle radial readability vignette behind headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_50%,rgba(15,15,16,0.8)_0%,rgba(15,15,16,0.34)_60%,rgba(15,15,16,0.82)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_50%,rgba(15,15,16,0.78)_0%,rgba(15,15,16,0.32)_60%,rgba(15,15,16,0.82)_100%)]"
       />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Headline & Actions */}
           <div className="lg:col-span-6">
             <div className="hero-stagger inline-flex items-center gap-3">
@@ -131,16 +115,16 @@ export default function Hero({ ready = true }) {
               </p>
             </div>
 
-            <h1 className="hero-stagger mt-6 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="hero-stagger mt-5 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-ink sm:mt-6 sm:text-5xl lg:text-6xl xl:text-7xl">
               {siteConfig.tagline}
             </h1>
 
-            <p className="hero-stagger mt-7 max-w-xl font-sans text-base font-light leading-[1.8] text-ink/75 sm:text-lg">
+            <p className="hero-stagger mt-6 max-w-xl font-sans text-base font-light leading-[1.8] text-ink/75 sm:mt-7 sm:text-lg">
               A modern Indian brand house conceiving, building, and scaling thoughtful consumer
               brands—across food, fashion, and modern commerce.
             </p>
 
-            <div className="hero-stagger mt-10 flex flex-wrap items-center gap-4">
+            <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4 sm:mt-10">
               <Button variant="primary" onClick={scrollToBrands}>
                 Explore Our Brands
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -155,9 +139,9 @@ export default function Hero({ ready = true }) {
           <div className="lg:col-span-6">
             <div className="relative mx-auto max-w-[540px]">
               {/* Outer stepped architectural arch frame */}
-              <div className="rounded-t-[280px] border border-accent/30 bg-[#121215]/90 p-2.5 shadow-[0_32px_90px_rgba(0,0,0,0.75)] backdrop-blur-md sm:p-3.5">
+              <div className="rounded-t-[280px] border border-accent/30 bg-[#121215]/90 p-2 shadow-[0_32px_90px_rgba(0,0,0,0.75)] backdrop-blur-md sm:p-3.5">
                 <div
-                  className="relative min-h-[380px] overflow-hidden rounded-t-[270px] border border-accent/20 bg-[#141210] sm:min-h-[450px]"
+                  className="relative min-h-[330px] overflow-hidden rounded-t-[270px] border border-accent/20 bg-[#141210] sm:min-h-[450px]"
                   style={{ perspective: '1400px' }}
                 >
                   {/* Warm sunlit golden chamber glow inside the archway */}
@@ -169,17 +153,17 @@ export default function Hero({ ready = true }) {
                   {/* Recessed inner arch depth outline */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-4 bottom-0 rounded-t-[250px] border border-b-0 border-accent/15"
+                    className="pointer-events-none absolute inset-3 bottom-0 rounded-t-[250px] border border-b-0 border-accent/15 sm:inset-4"
                   />
 
-                  {/* Static Open Double Doors framing left & right of the archway (no door animation) */}
+                  {/* Static Open Double Doors framing left & right of the archway */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-20 flex justify-between overflow-hidden rounded-t-[270px]"
                   >
                     {/* Left Open Door Leaf */}
                     <div
-                      className="relative h-full w-11 border-r border-accent/30 bg-[#111114]/95 shadow-[8px_0_24px_rgba(0,0,0,0.6)] sm:w-14"
+                      className="relative h-full w-7 border-r border-accent/30 bg-[#111114]/95 shadow-[8px_0_24px_rgba(0,0,0,0.6)] sm:w-12"
                       style={{
                         transform: 'perspective(1000px) rotateY(32deg)',
                         transformOrigin: 'left center',
@@ -187,13 +171,13 @@ export default function Hero({ ready = true }) {
                           'repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 10px)',
                       }}
                     >
-                      <div className="absolute inset-2 right-1.5 rounded-tl-[200px] border border-accent/25" />
-                      <div className="absolute right-2 top-1/2 h-12 w-0.5 -translate-y-1/2 rounded-full bg-accent/70 shadow-[0_0_10px_rgba(212,175,55,0.35)]" />
+                      <div className="absolute inset-1.5 right-1 rounded-tl-[200px] border border-accent/25 sm:inset-2 sm:right-1.5" />
+                      <div className="absolute right-1.5 top-1/2 h-10 w-0.5 -translate-y-1/2 rounded-full bg-accent/70 shadow-[0_0_10px_rgba(212,175,55,0.35)] sm:right-2 sm:h-12" />
                     </div>
 
                     {/* Right Open Door Leaf */}
                     <div
-                      className="relative h-full w-11 border-l border-accent/30 bg-[#111114]/95 shadow-[-8px_0_24px_rgba(0,0,0,0.6)] sm:w-14"
+                      className="relative h-full w-7 border-l border-accent/30 bg-[#111114]/95 shadow-[-8px_0_24px_rgba(0,0,0,0.6)] sm:w-12"
                       style={{
                         transform: 'perspective(1000px) rotateY(-32deg)',
                         transformOrigin: 'right center',
@@ -201,27 +185,27 @@ export default function Hero({ ready = true }) {
                           'repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 10px)',
                       }}
                     >
-                      <div className="absolute inset-2 left-1.5 rounded-tr-[200px] border border-accent/25" />
-                      <div className="absolute left-2 top-1/2 h-12 w-0.5 -translate-y-1/2 rounded-full bg-accent/70 shadow-[0_0_10px_rgba(212,175,55,0.35)]" />
+                      <div className="absolute inset-1.5 left-1 rounded-tr-[200px] border border-accent/25 sm:inset-2 sm:left-1.5" />
+                      <div className="absolute left-1.5 top-1/2 h-10 w-0.5 -translate-y-1/2 rounded-full bg-accent/70 shadow-[0_0_10px_rgba(212,175,55,0.35)] sm:left-2 sm:h-12" />
                     </div>
                   </div>
 
                   {/* Inside Chamber: 3 Floating Sector Cards (Food, Fashion, Technology) */}
                   <div
-                    className="relative z-10 flex min-h-[380px] items-center px-8 pb-7 pt-16 sm:min-h-[450px] sm:px-12 sm:pb-8 sm:pt-20"
+                    className="relative z-10 flex min-h-[330px] items-center px-6 pb-6 pt-14 sm:min-h-[450px] sm:px-12 sm:pb-8 sm:pt-20"
                     style={{ perspective: '1200px' }}
                   >
                     <div
                       ref={deckRef}
                       style={{ transformStyle: 'preserve-3d' }}
-                      className="grid w-full grid-cols-3 items-center gap-2.5 sm:gap-4"
+                      className="grid w-full grid-cols-3 items-center gap-2 sm:gap-4"
                     >
                       {showcase.map((item, idx) => {
                         const offsetClasses =
                           idx === 0
-                            ? 'translate-y-4 sm:translate-y-6'
+                            ? 'translate-y-3 sm:translate-y-6'
                             : idx === 1
-                            ? '-translate-y-3 sm:-translate-y-5'
+                            ? '-translate-y-2.5 sm:-translate-y-5'
                             : 'translate-y-2 sm:translate-y-4';
 
                         return (
@@ -240,11 +224,11 @@ export default function Hero({ ready = true }) {
                                 />
                               </div>
 
-                              <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5">
-                                <p className="font-sans text-[8px] font-medium uppercase tracking-[0.22em] text-accent sm:text-[9px]">
+                              <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3.5">
+                                <p className="font-sans text-[8px] font-medium uppercase tracking-[0.18em] text-accent sm:text-[9px] sm:tracking-[0.22em]">
                                   {item.num} &middot; {item.label}
                                 </p>
-                                <p className="mt-0.5 font-serif text-[11px] font-medium leading-tight text-ink sm:text-xs">
+                                <p className="mt-0.5 font-serif text-[10px] font-medium leading-tight text-ink sm:text-xs">
                                   {item.title}
                                 </p>
                               </div>

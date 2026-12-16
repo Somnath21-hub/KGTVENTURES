@@ -180,10 +180,14 @@ export default function Preloader({ onComplete }) {
           </svg>
 
           <div className="relative flex flex-col items-center justify-center px-6">
+            <span
+              aria-hidden="true"
+              className="preloader-kgt pointer-events-none absolute h-28 w-28 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.28)_0%,transparent_70%)] opacity-0 blur-md"
+            />
             <img
               src={siteConfig.logo}
               alt={siteConfig.name}
-              className="preloader-kgt h-24 w-auto object-contain opacity-0 drop-shadow-[0_0_24px_rgba(212,175,55,0.28)] sm:h-28"
+              className="preloader-kgt relative h-24 w-auto object-contain opacity-0 drop-shadow-[0_0_14px_rgba(212,175,55,0.4)] sm:h-28"
             />
             <span className="preloader-ventures mt-2.5 font-sans text-[9px] font-bold uppercase tracking-[0.36em] text-accent opacity-0">
               Ventures

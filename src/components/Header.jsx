@@ -11,15 +11,22 @@ import Container from './Container';
 function BrandLogo({ compact }) {
   return (
     <div
-      className={`flex origin-left items-center gap-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+      className={`group relative flex origin-left items-center gap-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         compact ? 'translate-y-0 scale-[0.76]' : 'translate-y-0.5 scale-100'
       }`}
     >
-      <img
-        src={siteConfig.logo}
-        alt={siteConfig.name}
-        className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(212,175,55,0.18)] sm:h-16 md:h-[72px]"
-      />
+      <div className="relative flex items-center justify-center">
+        {/* Subtle golden highlight aura behind logo */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-1.5 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.26)_0%,transparent_70%)] blur-sm transition-opacity duration-300 group-hover:opacity-100 opacity-80"
+        />
+        <img
+          src={siteConfig.logo}
+          alt={siteConfig.name}
+          className="relative h-12 w-auto object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.38)] sm:h-16 md:h-[72px]"
+        />
+      </div>
       <div className="flex flex-col leading-none">
         <span className="font-serif text-base font-bold tracking-[0.18em] text-ink sm:text-lg">
           KGT

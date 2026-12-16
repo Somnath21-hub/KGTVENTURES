@@ -23,14 +23,20 @@ export default function Footer() {
             <Link
               to="/"
               aria-label={`${siteConfig.name} home`}
-              className="inline-flex items-center gap-4"
+              className="group inline-flex items-center gap-4"
             >
-              <img
-                src={siteConfig.logo}
-                alt={siteConfig.name}
-                className="h-16 w-auto object-contain drop-shadow-[0_0_18px_rgba(212,175,55,0.16)] sm:h-20"
-                loading="lazy"
-              />
+              <div className="relative flex items-center justify-center">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.24)_0%,transparent_70%)] blur-sm"
+                />
+                <img
+                  src={siteConfig.logo}
+                  alt={siteConfig.name}
+                  className="relative h-16 w-auto object-contain drop-shadow-[0_0_12px_rgba(212,175,55,0.35)] sm:h-20"
+                  loading="lazy"
+                />
+              </div>
               <div className="flex flex-col leading-none">
                 <span className="font-serif text-xl font-bold tracking-[0.18em] text-ink">
                   KGT

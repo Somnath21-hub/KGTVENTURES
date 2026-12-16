@@ -12,15 +12,23 @@ import Container from './Container';
 function BrandLogo({ compact }) {
   return (
     <div
-      className={`origin-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-        compact ? 'translate-y-0 scale-[0.72]' : 'translate-y-0.5 scale-100'
+      className={`flex origin-left items-center gap-3 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        compact ? 'translate-y-0 scale-[0.76]' : 'translate-y-0.5 scale-100'
       }`}
     >
       <img
         src={siteConfig.logo}
         alt={siteConfig.name}
-        className="h-12 w-auto object-contain sm:h-16 md:h-[72px]"
+        className="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(212,175,55,0.18)] sm:h-16 md:h-[72px]"
       />
+      <div className="flex flex-col leading-none">
+        <span className="font-serif text-base font-bold tracking-[0.18em] text-ink sm:text-lg">
+          KGT
+        </span>
+        <span className="mt-1 font-sans text-[8px] font-bold uppercase tracking-[0.34em] text-accent sm:text-[9px]">
+          Ventures
+        </span>
+      </div>
     </div>
   );
 }

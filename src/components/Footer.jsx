@@ -20,13 +20,25 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 py-16 md:grid-cols-12 md:py-24">
           {/* Brand summary */}
           <div className="md:col-span-5">
-            <Link to="/" aria-label={`${siteConfig.name} home`} className="inline-block">
+            <Link
+              to="/"
+              aria-label={`${siteConfig.name} home`}
+              className="inline-flex items-center gap-4"
+            >
               <img
                 src={siteConfig.logo}
                 alt={siteConfig.name}
-                className="h-16 w-auto object-contain sm:h-20"
+                className="h-16 w-auto object-contain drop-shadow-[0_0_18px_rgba(212,175,55,0.16)] sm:h-20"
                 loading="lazy"
               />
+              <div className="flex flex-col leading-none">
+                <span className="font-serif text-xl font-bold tracking-[0.18em] text-ink">
+                  KGT
+                </span>
+                <span className="mt-1.5 font-sans text-[9px] font-bold uppercase tracking-[0.34em] text-accent">
+                  Ventures
+                </span>
+              </div>
             </Link>
             <p className="mt-6 max-w-sm font-sans text-sm font-light leading-[1.8] text-muted">
               {siteConfig.description}

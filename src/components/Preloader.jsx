@@ -183,9 +183,11 @@ export default function Preloader({ onComplete }) {
             <img
               src={siteConfig.logo}
               alt={siteConfig.name}
-              className="preloader-kgt h-20 w-auto object-contain opacity-0 sm:h-24"
+              className="preloader-kgt h-24 w-auto object-contain opacity-0 drop-shadow-[0_0_24px_rgba(212,175,55,0.28)] sm:h-28"
             />
-            <span className="preloader-ventures mt-2 h-[1px] w-12 bg-accent/70 opacity-0" aria-hidden="true" />
+            <span className="preloader-ventures mt-2.5 font-sans text-[9px] font-bold uppercase tracking-[0.36em] text-accent opacity-0">
+              Ventures
+            </span>
           </div>
         </div>
       </div>

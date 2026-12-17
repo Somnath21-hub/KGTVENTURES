@@ -1,95 +1,67 @@
-import { useId, useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { EMAIL_PATTERN } from '../lib/email';
 import Button from './Button';
+import EmailDraft from './EmailDraft';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/**
- * Client-side email signup form with accessible validation and confirmation state.
- * Styled for the obsidian-and-gold dark theme.
- */
-export default function NotifyForm({
-  brandName = 'Uphaarly',
-  buttonLabel = 'Subscribe',
-  placeholder = 'you@example.com',
-  className = '',
-}) {
-  const inputId = useId();
-  const feedbackId = useId();
+export default function NotifyForm({ brandName }) {
+  const id = useId();
+  const emailInput = useRef(null);
+  const focusOnEdit = useRef(false);
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
-  const [submittedEmail, setSubmittedEmail] = useState('');
+  const [ready, setReady] = useState(false);
 
-  const handleSubmit = (event) => {
+  useEffect(() => {
+    if (!ready && focusOnEdit.current) {
+      emailInput.current?.focus();
+      focusOnEdit.current = false;
+    }
+  }, [ready]);
+
+  function submit(event) {
     event.preventDefault();
-    const trimmed = email.trim();
-
-    if (!trimmed) {
-      setError('Please enter your email address.');
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setError(email.trim() ? 'Enter an email address in the format name@example.com.' : 'Enter your email address.');
+      emailInput.current?.focus();
       return;
     }
-
-    if (!EMAIL_REGEX.test(trimmed)) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-
     setError('');
-    setSubmittedEmail(trimmed);
-    setEmail('');
-  };
+    setReady(true);
+  }
 
-  if (submittedEmail) {
+  if (ready) {
     return (
-      <div
-        role="status"
-        aria-live="polite"
-        className={`flex items-start gap-3 rounded-brand border border-accent/35 bg-white/[0.04] p-5 text-sm text-ink backdrop-blur-md ${className}`}
-      >
-        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-        <div>
-          <p className="font-medium text-ink">You&apos;re on the list.</p>
-          <p className="mt-1 font-light text-muted">
-            We&apos;ll send a note to <span className="font-medium text-ink">{submittedEmail}</span>{' '}
-            when {brandName} launches.
-          </p>
-        </div>
-      </div>
+      <EmailDraft
+        subject={`${brandName} launch updates`}
+        message={`Hello KGT Ventures,\n\nPlease notify me at ${email.trim()} when ${brandName} launches.\n\nThank you.`}
+        onEdit={() => { focusOnEdit.current = true; setReady(false); }}
+      />
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={className}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
-        <div className="flex-1">
-          <label htmlFor={inputId} className="sr-only">
-            Email address
-          </label>
-          <input
-            id={inputId}
-            type="email"
-            name="email"
-            autoComplete="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (error) setError('');
-            }}
-            placeholder={placeholder}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? feedbackId : undefined}
-            className="w-full rounded-brand border border-white/15 bg-white/[0.04] px-4 py-3.5 font-sans text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none sm:text-base"
-          />
-        </div>
-        <Button type="submit" variant="primary" className="shrink-0">
-          {buttonLabel}
-        </Button>
+    <form className="notify-form" onSubmit={submit} noValidate>
+      <label htmlFor={id}>Your email address</label>
+      <div className="notify-fields">
+        <input
+          ref={emailInput}
+          className="field-input"
+          id={id}
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={254}
+          required
+          value={email}
+          placeholder="you@example.com"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : `${id}-help`}
+          onChange={(event) => { setEmail(event.target.value); setError(''); }}
+        />
+        <Button type="submit">Prepare request</Button>
       </div>
-      {error && (
-        <p id={feedbackId} role="alert" className="mt-2.5 text-sm text-red-400">
-          {error}
-        </p>
-      )}
+      {error && <p id={`${id}-error`} className="field-error" role="alert">{error}</p>}
+      <p id={`${id}-help`} className="form-help">You’ll send the request from your email app.</p>
     </form>
   );
 }

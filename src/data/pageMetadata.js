@@ -16,8 +16,10 @@ const mainPages = {
     description: siteConfig.description,
   },
   '/about': {
-    title: 'About KGT Ventures | Indian Consumer Brand House',
-    description: 'Learn about the origins, mission and values of KGT Ventures, an Indian consumer brand house based in Ranchi, Jharkhand.',
+    title: 'About KGT Ventures | Indian Venture Group',
+    description: 'Learn about the mission, values and shared operating approach of KGT Ventures, an independent Indian parent group based in Ranchi, Jharkhand.',
+    image: '/images/kgt-studio-840.webp',
+    imageAlt: 'A worktable with textile swatches, packaging studies and traditional biscuits',
   },
   '/brands': {
     title: 'Our Ventures | KGT Ventures',
@@ -27,6 +29,7 @@ const mainPages = {
     title: 'Kunal Gupta, Founder & CEO | KGT Ventures',
     description: 'Meet Kunal Gupta, founder of KGT Ventures, and learn about his approach to building Indian consumer brands.',
     image: siteConfig.founder.image,
+    imageAlt: 'Kunal Gupta seated at his desk in Ranchi',
     type: 'profile',
   },
   '/contact': {
@@ -40,7 +43,7 @@ export const publicPaths = [...Object.keys(mainPages), ...brands.map(({ href }) 
 export function pageMetadata(pathname) {
   const path = pathname.replace(/\/+$/u, '').toLowerCase() || '/';
   if (Object.hasOwn(mainPages, path)) {
-    return { path, image, type: 'website', ...mainPages[path] };
+    return { path, image, imageAlt: heroMedia.alt, type: 'website', ...mainPages[path] };
   }
 
   const id = pathname.match(/^\/brands\/([^/]+)\/?$/iu)?.[1];
@@ -54,6 +57,7 @@ export function pageMetadata(pathname) {
       title: `${brand.name} | KGT Ventures`,
       description: `${brand.tagline} ${brand.description}`,
       image: brand.image,
+      imageAlt: brand.imageAlt,
       type: 'website',
     };
   }
@@ -62,5 +66,45 @@ export function pageMetadata(pathname) {
     title: 'Page not found | KGT Ventures',
     description: 'Browse the KGT Ventures site and explore our consumer brands.',
     noindex: true,
+  };
+}
+
+export function portfolioSchema(path, origin = siteOrigin) {
+  if (!path) return null;
+  const organizationId = `${origin}/#organization`;
+  const brandEntries = brands.map((brand) => ({
+    '@type': 'Brand',
+    '@id': `${origin}${brand.href}#brand`,
+    name: brand.name,
+    description: brand.portfolioDescription ?? brand.description,
+    url: `${origin}${brand.href}`,
+    image: `${origin}${brand.image}`,
+    ...(brand.logo && { logo: `${origin}${brand.logo}` }),
+    ...(brand.websiteUrl && { sameAs: brand.websiteUrl }),
+  }));
+  const currentBrand = brandEntries.find(({ url }) => url === origin + path);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': organizationId,
+        name: siteConfig.name,
+        legalName: siteConfig.legalName,
+        description: siteConfig.description,
+        url: `${origin}/`,
+        logo: `${origin}/kgt-wordmark.webp`,
+        email: siteConfig.contact.email,
+        brand: brandEntries.map((entry) => ({ '@id': entry['@id'] })),
+      },
+      ...brandEntries,
+      ...(currentBrand ? [{
+        '@type': 'WebPage',
+        '@id': `${origin}${path}#webpage`,
+        url: origin + path,
+        mainEntity: { '@id': currentBrand['@id'] },
+        publisher: { '@id': organizationId },
+      }] : []),
+    ],
   };
 }

@@ -2,9 +2,13 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
+import 'locomotive-scroll/locomotive-scroll.css';
 import App from './App';
 import { pageMetadata } from './data/pageMetadata';
 import './styles/index.css';
+import './styles/corporate.css';
+import './styles/venture-showcase.css';
+import './styles/archive.css';
 
 const root = document.getElementById('root');
 const app = (

@@ -47,7 +47,6 @@ export function setupEditorialMotion(scope) {
   const media = gsap.matchMedia();
 
   media.add(calmMotion, () => {
-    const counters = [];
     for (const element of scope.querySelectorAll('[data-reveal], [data-image-reveal], [data-word-reveal]')) {
       if (!isBelowViewport(element)) continue;
 
@@ -70,26 +69,16 @@ export function setupEditorialMotion(scope) {
       );
     }
 
-    for (const counter of scope.querySelectorAll('[data-counter]')) {
-      if (!isBelowViewport(counter)) continue;
-
-      const value = counter.dataset.counter;
-      const count = { current: 0 };
-      counters.push([counter, value]);
-      gsap.to(count, {
-        current: Number(value),
-        ease: 'power2.out',
-        duration: 0.65,
-        scrollTrigger: { trigger: counter, start: 'top 88%', once: true },
-        onUpdate() {
-          counter.textContent = String(Math.round(count.current)).padStart(value.length, '0');
-        },
+    const ecosystem = scope.querySelector('[data-ecosystem]');
+    if (ecosystem) {
+      ScrollTrigger.create({
+        trigger: ecosystem,
+        start: 'top 78%',
+        once: true,
+        onEnter: () => { ecosystem.dataset.connected = ''; },
       });
     }
-
-    return () => {
-      for (const [counter, value] of counters) counter.textContent = value;
-    };
+    return () => { if (ecosystem) delete ecosystem.dataset.connected; };
   });
 
   media.add(finePointer, () => {
@@ -159,19 +148,6 @@ export function setupEditorialMotion(scope) {
       }, () => {
         xTo(0);
         yTo(0);
-      }));
-    }
-
-    for (const frame of scope.querySelectorAll('.venture-card[data-status="live"] .venture-image')) {
-      const photo = frame.querySelector('img');
-      const pitch = gsap.quickTo(photo, 'rotationX', { duration: 0.55, ease: 'power3.out' });
-      const yaw = gsap.quickTo(photo, 'rotationY', { duration: 0.55, ease: 'power3.out' });
-      listeners.push(bindPointer(frame, (x, y) => {
-        pitch(y * -5);
-        yaw(x * 6);
-      }, () => {
-        pitch(0);
-        yaw(0);
       }));
     }
 

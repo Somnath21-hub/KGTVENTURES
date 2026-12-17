@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { dialogStateChange } from '../lib/dialogEvents';
 
 export default function Dialog({ labelledBy, className = '', onClose, onKeyDown, children }) {
   const dialogRef = useRef(null);
@@ -8,8 +9,10 @@ export default function Dialog({ labelledBy, className = '', onClose, onKeyDown,
     const dialog = dialogRef.current;
     const trigger = document.activeElement;
     dialog.showModal();
+    document.dispatchEvent(new Event(dialogStateChange));
     return () => {
       dialog.close();
+      document.dispatchEvent(new Event(dialogStateChange));
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
     };
   }, []);
@@ -18,6 +21,7 @@ export default function Dialog({ labelledBy, className = '', onClose, onKeyDown,
     <dialog
       ref={dialogRef}
       className={`dialog ${className}`}
+      data-lenis-prevent=""
       aria-labelledby={labelledBy}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onKeyDown={onKeyDown}

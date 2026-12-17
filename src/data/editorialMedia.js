@@ -1,8 +1,9 @@
 export const heroMedia = {
-  source: '/images/made-of-india-960.webp',
-  landscape: '/images/made-of-india-960.webp 960w, /images/made-of-india-1280.webp 1280w, /images/made-of-india-1536.webp 1536w',
-  portrait: '/images/made-of-india-portrait-420.webp 420w, /images/made-of-india-portrait-640.webp 640w, /images/made-of-india-portrait-820.webp 820w',
-  social: '/images/made-of-india-1536.webp',
+  source: '/images/kgt-group-960.webp',
+  landscape: '/images/kgt-group-960.webp 960w, /images/kgt-group-1280.webp 1280w, /images/kgt-group-1536.webp 1536w',
+  portrait: '/images/kgt-group-portrait-420.webp 420w, /images/kgt-group-portrait-640.webp 640w, /images/kgt-group-portrait-820.webp 820w',
+  social: '/images/kgt-group-1536.webp',
+  alt: 'An Indian sandstone courtyard with woven silk and Thekua on a wooden display',
 };
 
 export const handloomMedia = {

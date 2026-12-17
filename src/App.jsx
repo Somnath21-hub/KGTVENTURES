@@ -10,15 +10,22 @@ import BrandPage from './pages/BrandPage';
 import Founder from './pages/Founder';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
+import useSmoothScroll from './motion/useSmoothScroll';
 
 export default function App() {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
   const previousPath = useRef(pathname);
+  const smoothScroll = useSmoothScroll();
 
   useEffect(() => {
     const pathChanged = previousPath.current !== pathname;
     previousPath.current = pathname;
+    const scroller = smoothScroll.current;
+    if (pathChanged && scroller && !document.querySelector('dialog[open]')) {
+      scroller.stop();
+      scroller.start();
+    }
     if (hash) {
       let id;
       try {
@@ -28,7 +35,8 @@ export default function App() {
       }
       const target = document.getElementById(id);
       if (target) {
-        target.scrollIntoView();
+        if (scroller && !pathChanged && navigationType !== 'POP') scroller.scrollTo(target, { duration: 0.7 });
+        else target.scrollIntoView();
         target.focus({ preventScroll: true });
       }
     } else if (pathChanged && navigationType !== 'POP') {
@@ -43,7 +51,7 @@ export default function App() {
         return () => transition?.cancel();
       }
     }
-  }, [pathname, hash, navigationType]);
+  }, [pathname, hash, navigationType, smoothScroll]);
 
   return (
     <div className="site">

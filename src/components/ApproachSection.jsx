@@ -35,7 +35,7 @@ export default function ApproachSection() {
     <section id="approach" className="section section--paper approach-section" tabIndex={-1}>
       <Container>
         <div className="section-top approach-heading" data-reveal>
-          <SectionHeading eyebrow="Our approach" title={<>How we <em>build.</em></>} />
+          <SectionHeading eyebrow="Why KGT Ventures" title={<>How we <em>build.</em></>} />
           <p className="section-description">From choosing the materials to getting products into people’s hands, three principles guide every brand we build.</p>
         </div>
 

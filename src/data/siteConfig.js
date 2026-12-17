@@ -1,25 +1,18 @@
-import { brands } from './brands.js';
-
 export const siteConfig = {
   name: "KGT Ventures",
   legalName: "Kunal Gupta Technologies",
-  tagline: "Building Loved Indian Brands",
+  tagline: "Building Ventures. Creating Value.",
   description:
-    "KGT Ventures (Kunal Gupta Technologies) is an Indian consumer brand house building and scaling thoughtful, enduring consumer brands.",
+    "KGT Ventures is an independent Indian parent group based in Ranchi, building and growing distinct consumer brands across fashion, regional food, and future categories.",
   themeColor: "#19110e",
 
   navLinks: [
     { label: "Home", to: "/" },
-    { label: "About", to: "/about" },
-    { label: "Brands", to: "/brands" },
+    { label: "About us", to: "/about" },
+    { label: "Our ventures", to: "/brands" },
+    { label: "Vision & mission", to: "/about#vision" },
     { label: "Founder", to: "/founder" },
     { label: "Contact", to: "/contact" },
-  ],
-
-  metrics: [
-    { value: String(brands.length).padStart(2, '0'), label: "Ventures in the portfolio" },
-    { value: "India", label: "Rooted in regional craft" },
-    { value: "D2C", label: "Direct to consumers" },
   ],
 
   galleryItems: [
@@ -77,10 +70,10 @@ export const siteConfig = {
     quote:
       "Coming from Ranchi, I've seen how deeply our culture is rooted in craftsmanship. I want to transform that heritage into globally recognized brands.",
     shortBio:
-      "At 22, Kunal launched KGT Ventures to build premium D2C brands that honour Indian craftsmanship. Backed by MBT Ventures ($60M+ AUM), his vision: make Indian-made luxury globally admired.",
+      "Kunal Gupta founded KGT Ventures in Ranchi with a focus on building Indian consumer brands that honour local craftsmanship and reach customers directly.",
     story: [
       "At 22, Kunal Gupta launched KGT Ventures with a clear observation: India produces world-class food, textiles, and jewellery — but most reach consumers without the branding they deserve.",
-      "MBT Ventures — managing over $60M in assets — backed his vision. Under his leadership, three brands now serve the Indian consumer: Nivala Food (authentic snacks), Kavvi Sarees (kavvi.in), and Kartushi (statement jewellery).",
+      "KGT Ventures brings together Kavvi Sarees and Nivala Food. Its next venture, Uphaarly, is in development.",
       "His approach is systematic: find untapped potential, build emotionally resonant brands, scale with D2C distribution. Not chasing trends — building things that last.",
     ],
     pillars: [
@@ -117,19 +110,9 @@ export const siteConfig = {
           "Kunal Gupta Technologies Pvt. Ltd. registered as a D2C brand venture.",
       },
       {
-        label: "MBT Ventures Backs KGT",
-        description:
-          "Global investment firm ($60M+ AUM) validates the vision.",
-      },
-      {
         label: "Kavvi Sarees Launches",
         description:
           "First brand debuts on kavvi.in with curated Banarasi, organza & silk collections.",
-      },
-      {
-        label: "Kartushi Enters Market",
-        description:
-          "Premium jewellery brand launches — statement pieces, bridal collections.",
       },
       {
         label: "Nivala Food Begins",

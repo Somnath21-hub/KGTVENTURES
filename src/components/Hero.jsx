@@ -17,7 +17,7 @@ export default function Hero() {
             sizes="100vw"
             width={1536}
             height={1024}
-            alt="A length of copper silk with a woven gold border suspended in a sandstone pavilion"
+            alt={heroMedia.alt}
             fetchpriority="high"
           />
         </picture>
@@ -36,25 +36,24 @@ export default function Hero() {
 
       <Container className="hero-layout">
         <div className="hero-copy">
-          <p className="hero-kicker eyebrow eyebrow--rule">An independent Indian brand house</p>
-          <h1 className="hero-title" aria-label="Made of India.">
-            <span className="hero-title-line" aria-hidden="true">Made of</span>
-            <em className="hero-title-line hero-title-line--accent" aria-hidden="true">
-              {Array.from('India.', (letter, index) => <span data-hero-letter key={index}>{letter}</span>)}
-            </em>
+          <p className="hero-kicker eyebrow eyebrow--rule">An independent Indian venture group</p>
+          <h1 className="hero-title corporate-hero-title">
+            <span className="hero-title-line">Building ventures.</span>
+            <span className="hero-title-line">Creating value.</span>
+            <em className="hero-title-line hero-title-line--accent">Shaping the future.</em>
           </h1>
-          <p className="hero-description">We build loved Indian brands around the textiles, flavours and craft we grew up with.</p>
+          <p className="hero-description">KGT Ventures builds and grows distinct Indian consumer brands, from textiles and fashion to regional food.</p>
           <div className="hero-actions button-row">
             <span className="magnetic-target" data-magnetic>
               <Button href="#brands">Explore our ventures <ArrowUpRight size={18} aria-hidden="true" /></Button>
             </span>
-            <a className="text-link hero-story-link" href="#approach">How we build <ArrowDown size={16} aria-hidden="true" /></a>
-          </div>
+            <a className="text-link hero-story-link" href="#about">Discover our story <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
         </div>
         <div className="hero-footer">
           <a className="hero-scroll" href="#brands" aria-label="Scroll to the ventures">
             <span className="hero-scroll-icon"><ArrowDown size={16} aria-hidden="true" /></span>
-            <span>Scroll to explore</span>
+            <span>Explore the portfolio</span>
           </a>
           <span className="hero-location"><Sparkle size={12} aria-hidden="true" /> Based in Ranchi, India</span>
         </div>

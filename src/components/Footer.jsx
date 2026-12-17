@@ -13,7 +13,7 @@ export default function Footer() {
             <Link to="/" className="wordmark" aria-label="KGT Ventures home">
               <img src="/kgt-wordmark.webp" alt="" width={186} height={98} loading="lazy" />
             </Link>
-            <p>An independent Indian brand house based in Ranchi, Jharkhand.</p>
+            <p>An independent Indian parent group building distinct consumer brands from Ranchi, Jharkhand.</p>
             <a className="text-link" href={`mailto:${siteConfig.contact.email}`}>
               {siteConfig.contact.email}
               <ArrowUpRight size={15} aria-hidden="true" />

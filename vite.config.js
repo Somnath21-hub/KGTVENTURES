@@ -1,8 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { pageMetadata } from './src/data/pageMetadata.js';
+import { createInquiryHandler } from './server/inquiries.mjs';
 
 const previewRoutes = {
   name: 'prerendered-preview-routes',
@@ -33,10 +34,22 @@ const previewRoutes = {
   },
 };
 
-export default defineConfig(({ isPreview }) => ({
-  appType: isPreview ? 'mpa' : 'spa',
-  plugins: [react(), previewRoutes],
-  ssr: {
-    noExternal: ['react-helmet-async'],
-  },
-}));
+export default defineConfig(({ isPreview, mode }) => {
+  const env = { ...loadEnv(mode, process.cwd(), ''), VITE_SITE_URL: undefined };
+  const inquiry = createInquiryHandler({ env });
+  const attachInquiries = (server) => {
+    server.middlewares.use('/api/inquiries', (request, response, next) => {
+      inquiry(request, response).catch(next);
+    });
+  };
+
+  return {
+    appType: isPreview ? 'mpa' : 'spa',
+    plugins: [
+      react(),
+      { name: 'kgt-inquiry-api', configureServer: attachInquiries, configurePreviewServer: attachInquiries },
+      previewRoutes,
+    ],
+    ssr: { noExternal: ['react-helmet-async'] },
+  };
+});

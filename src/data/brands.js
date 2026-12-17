@@ -1,8 +1,8 @@
 /**
  * Data-driven list of KGT Ventures subsidiary brands.
  *
- * Adding a new brand object to this array automatically renders a new card
- * on the Home page, the /brands directory, and enables its detail route at `href`.
+ * Each entry supplies the directory, navigation, ecosystem, inquiry selector,
+ * and venture detail route at `href`. Optional content renders when provided.
  */
 export const brands = [
   {
@@ -16,6 +16,8 @@ export const brands = [
     status: "live",
     href: "/brands/kavvi-sarees",
     websiteUrl: "https://kavvi.in",
+    archive: true,
+    philosophy: "Showcase Indian textile artistry through drapes that feel at home in a contemporary wardrobe.",
     image: "/images/kavvi-sarees-760.webp",
     imageSrcSet: "/images/kavvi-sarees-420.webp 420w, /images/kavvi-sarees-640.webp 640w, /images/kavvi-sarees-760.webp 760w",
     featureSrcSet: "/images/kavvi-sarees-feature-460.avif 460w, /images/kavvi-sarees-feature-760.avif 760w",
@@ -57,6 +59,7 @@ export const brands = [
     portfolioDescription: "Traditional Thekua and regional snacks from Jharkhand, made with pure ghee and natural sweeteners.",
     status: "live",
     href: "/brands/nivala-food",
+    philosophy: "Keep the character of regional recipes by starting with familiar ingredients and small-batch preparation.",
     image: "/images/nivala-food-760.webp",
     imageSrcSet: "/images/nivala-food-420.webp 420w, /images/nivala-food-640.webp 640w, /images/nivala-food-760.webp 760w",
     featureSrcSet: "/images/nivala-food-feature-460.avif 460w, /images/nivala-food-feature-760.avif 760w",
@@ -94,6 +97,7 @@ export const brands = [
     portfolioDescription: "Our next venture is in development. Sign up to hear when Uphaarly launches.",
     status: "coming-soon", // "live" | "coming-soon"
     href: "/brands/uphaarly",
+    logo: "/images/uphaarly.webp",
     image: "/images/uphaarly.webp",
     imageAlt: "Uphaarly wordmark and wrapped gift emblem",
     width: 640,

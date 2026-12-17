@@ -4,13 +4,16 @@ import { ArrowUpRight, Gift, MapPin } from 'lucide-react';
 import { brands } from '../data/brands';
 import { siteConfig } from '../data/siteConfig';
 import ApproachSection from '../components/ApproachSection';
-import BrandGrid from '../components/BrandGrid';
+import CompanyPrinciples from '../components/CompanyPrinciples';
 import Button from '../components/Button';
 import Container from '../components/Container';
 import GallerySection from '../components/GallerySection';
 import Hero from '../components/Hero';
 import NotifyForm from '../components/NotifyForm';
 import SectionHeading from '../components/SectionHeading';
+import StudioImage from '../components/StudioImage';
+import VentureEcosystem from '../components/VentureEcosystem';
+import VenturePortfolio from '../components/VenturePortfolio';
 import useEditorialMotion from '../motion/useEditorialMotion';
 
 const HolidayOfferPopup = lazy(() => import('../components/HolidayOfferPopup'));
@@ -18,48 +21,32 @@ const HolidayOfferPopup = lazy(() => import('../components/HolidayOfferPopup'));
 export default function Home() {
   const [offerOpen, setOfferOpen] = useState(false);
   const home = useRef(null);
-  const { founder, metrics } = siteConfig;
+  const { founder } = siteConfig;
+  const nextVenture = brands.find(({ status }) => status === 'coming-soon');
   useEditorialMotion(home);
 
   return (
     <div className="editorial-home" ref={home}>
       <Hero />
-      <section className="house-band section--paper" aria-label="KGT Ventures at a glance">
-        <Container className="house-layout">
-          <div className="house-statement">
-            <p className="eyebrow eyebrow--rule">The KGT philosophy</p>
-            <p className="house-phrase" data-word-reveal>
-              {'Indian at heart.'.split(' ').map((word) => <span data-word key={word}>{word} </span>)}
-            </p>
-            <p>We start with familiar materials, flavours and traditions, then build brands that can carry them forward.</p>
+      <section id="about" className="section section--paper group-introduction" tabIndex={-1}>
+        <Container className="group-introduction-layout">
+          <div className="group-introduction-copy" data-reveal>
+            <SectionHeading eyebrow="About KGT Ventures" title={<>One group.<br /><em>Distinct brands.</em></>} />
+            <p className="section-description">Based in Ranchi, KGT Ventures develops consumer brands around the work of Indian makers and the products people return to.</p>
+            <p className="group-description">Building across categories lets each venture focus on its own customers and craft while the group supports brand development, operations and distribution.</p>
+            <Link className="text-link" to="/about">Discover our story <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
-          <dl className="house-metrics">
-            {metrics.map(({ value, label }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  {/^\d+$/u.test(value) ? <><span className="sr-only">{value}</span><span aria-hidden="true" data-counter={value}>{value}</span></> : value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <figure className="group-introduction-photo" data-image-reveal><StudioImage /></figure>
         </Container>
       </section>
 
-      <section id="brands" className="section section--paper portfolio-section" tabIndex={-1}>
-        <Container>
-          <div className="section-top portfolio-heading" data-reveal>
-            <SectionHeading eyebrow="The portfolio" title={<>Our <em>ventures.</em></>} />
-            <div className="portfolio-intro">
-              <p className="section-description">Each venture starts with something worth carrying forward, from Indian weaving traditions to the flavours of Jharkhand.</p>
-              <Link className="text-link" to="/brands">View all ventures <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            </div>
-          </div>
-          <BrandGrid brands={brands} editorial />
-        </Container>
-      </section>
+      <VentureEcosystem />
+
+      <VenturePortfolio />
 
       <GallerySection />
+
+      <CompanyPrinciples />
 
       <ApproachSection />
 
@@ -89,23 +76,26 @@ export default function Home() {
         </Container>
       </section>
 
-      <section id="notify" className="section section--paper notify-section" tabIndex={-1}>
-        <Container className="newsletter-layout">
-          <div data-reveal>
-            <SectionHeading eyebrow="Uphaarly" title="Get launch updates" description="Send us a request to hear when Uphaarly opens." />
-            <button type="button" className="text-link offer-link" onClick={() => setOfferOpen(true)}>
-              <Gift size={17} aria-hidden="true" /> View Christmas offer
-            </button>
-          </div>
-          <NotifyForm brandName="Uphaarly" />
-        </Container>
-      </section>
+      {nextVenture && (
+        <section id="notify" className="section section--paper notify-section" tabIndex={-1}>
+          <Container className="newsletter-layout">
+            <div data-reveal>
+              <SectionHeading eyebrow="Portfolio updates" title={`What’s next for ${nextVenture.name}`}
+                description={`${nextVenture.name} is in development. Request an update when the venture launches.`} />
+              <button type="button" className="text-link offer-link" onClick={() => setOfferOpen(true)}>
+                <Gift size={17} aria-hidden="true" /> View Christmas offer
+              </button>
+            </div>
+            <NotifyForm brandName={nextVenture.name} />
+          </Container>
+        </section>
+      )}
 
       <section className="section collaboration-section">
         <Container className="collaboration" data-reveal>
-          <SectionHeading eyebrow="Collaborate" title={<>Let’s build something <em>together.</em></>} description="We welcome inquiries about distribution, retail and strategic partnerships." />
+          <SectionHeading eyebrow="Partnerships" title={<>Let’s build something <em>together.</em></>} description="We welcome inquiries from distributors, retailers, makers, and other potential partners across our ventures." />
           <span className="magnetic-target" data-magnetic>
-            <Button to="/contact">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></Button>
+            <Button to="/contact?topic=partnership">Get in touch <ArrowUpRight size={17} aria-hidden="true" /></Button>
           </span>
         </Container>
       </section>

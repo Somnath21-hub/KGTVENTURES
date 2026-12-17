@@ -2,8 +2,9 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { ArrowLeft, ArrowRight, Expand, Pause, Play } from 'lucide-react';
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
-const imageSizes = '(max-width: 599px) 90vw, (max-width: 899px) 45vw, 30vw';
+const imageSizes = '(max-width: 599px) calc(100vw - 48px), (max-width: 899px) 45vw, (max-width: 1536px) 30vw, 450px';
 const maxCards = 3;
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 function getTrackSize(track, count) {
   const [first, second] = track.children;
@@ -20,15 +21,16 @@ function wrap(index, count) {
 
 export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }) {
   const trackId = useId();
+  const [enhanced, setEnhanced] = useState(false);
   const count = items.length;
-  const buffer = count > 1 ? Math.min(count, maxCards) : 0;
+  const buffer = enhanced && count > 1 ? Math.min(count, maxCards) : 0;
   const trackRef = useRef(null);
-  const settledIndex = useRef(buffer);
+  const settledIndex = useRef(0);
   const requestedIndex = useRef(null);
   const scrollTimer = useRef(null);
   const modalOpen = useRef(lightboxOpen);
-  const [view, setView] = useState({ start: buffer, visible: 1 });
-  const [playing, setPlaying] = useState(() => !window.matchMedia(reducedMotion).matches);
+  const [view, setView] = useState({ start: 0, visible: 1 });
+  const [playing, setPlaying] = useState(false);
 
   const slides = buffer ? [...items.slice(-buffer), ...items, ...items.slice(0, buffer)] : items;
 
@@ -51,19 +53,29 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
     track.scrollTo({ left: next * step, behavior: window.matchMedia(reducedMotion).matches ? 'instant' : 'smooth' });
   }, [buffer, count]);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
+    setPlaying(!window.matchMedia(reducedMotion).matches);
+    setEnhanced(true);
+  }, []);
+
+  useBrowserLayoutEffect(() => {
     modalOpen.current = lightboxOpen;
   }, [lightboxOpen]);
 
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
+    if (!buffer) return;
+
     const track = trackRef.current;
+    settledIndex.current = buffer;
+
     function alignTrack() {
       const { step, visible } = getTrackSize(track, count);
       if (step <= 0) return;
 
       requestedIndex.current = null;
       track.scrollTo({ left: settledIndex.current * step, behavior: 'instant' });
-      setView({ start: settledIndex.current, visible });
+      const start = settledIndex.current;
+      setView((current) => current.start === start && current.visible === visible ? current : { start, visible });
     }
 
     alignTrack();
@@ -73,7 +85,7 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
       observer.disconnect();
       clearTimeout(scrollTimer.current);
     };
-  }, [count]);
+  }, [buffer, count]);
 
   useEffect(() => {
     const preference = window.matchMedia(reducedMotion);
@@ -105,6 +117,8 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
   }, [advance, playing, lightboxOpen, buffer]);
 
   function handleScroll() {
+    if (!buffer) return;
+
     clearTimeout(scrollTimer.current);
     scrollTimer.current = setTimeout(() => {
       const track = trackRef.current;
@@ -138,12 +152,15 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
   const currentLook = wrap(view.start - buffer, count) + 1;
 
   return (
-    <div className="archive-grid-carousel">
-      {buffer > 0 && (
+    <div className="archive-grid-carousel" data-enhanced={enhanced}>
+      {count > 1 && (
         <div className="archive-grid-toolbar">
           <p className="archive-grid-position" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
             Look <strong>{currentLook}</strong> of {count}
           </p>
+          <div className="archive-grid-progress" aria-hidden="true">
+            {items.map(({ id }, index) => <span key={id} data-current={index + 1 === currentLook} />)}
+          </div>
           <div className="gallery-controls archive-grid-controls" role="group" aria-label="Gallery grid controls">
             <button type="button" className="icon-button" aria-label="Scroll gallery left" aria-controls={trackId} onClick={() => move(-1)}>
               <ArrowLeft size={19} aria-hidden="true" />
@@ -163,7 +180,7 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
         className="archive-grid-viewport"
         role="region"
         aria-label="Gallery images"
-        tabIndex={0}
+        tabIndex={buffer ? 0 : undefined}
         onKeyDown={(event) => {
           if (event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
           event.preventDefault();
@@ -175,17 +192,23 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
           id={trackId}
           ref={trackRef}
           className="archive-grid"
+          data-lenis-prevent-horizontal=""
           onScroll={handleScroll}
           onPointerDown={pauseForManualScroll}
           onWheel={(event) => { if (event.deltaX || event.shiftKey) pauseForManualScroll(); }}
         >
           {slides.map((item, index) => {
             const itemIndex = wrap(index - buffer, count);
-            const visible = index >= view.start && index < view.start + view.visible;
+            const visible = !buffer || (index >= view.start && index < view.start + view.visible);
             return (
-              <li key={index} aria-hidden={!visible || undefined}>
-                <button type="button" className="archive-tile" tabIndex={visible ? 0 : -1}
-                  onClick={() => onOpen(itemIndex)} aria-label={`Enlarge ${item.title}`}>
+              <li key={index - buffer} aria-hidden={!visible || undefined}>
+                <a className="archive-tile" href={item.image} tabIndex={visible ? undefined : -1}
+                  aria-label={`Enlarge ${item.title}`} onClick={(event) => {
+                    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                    event.preventDefault();
+                    setPlaying(false);
+                    onOpen(itemIndex);
+                  }}>
                   <span className="archive-tile-image">{renderImage(item, imageSizes)}</span>
                   <span className="archive-tile-caption">
                     <span className="archive-tile-copy">
@@ -194,7 +217,7 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
                     </span>
                     <span className="archive-tile-enlarge" aria-hidden="true"><Expand size={16} /></span>
                   </span>
-                </button>
+                </a>
               </li>
             );
           })}

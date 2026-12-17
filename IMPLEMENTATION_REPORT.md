@@ -1,5 +1,42 @@
 # KGT Ventures implementation report
 
+## Corporate group redesign
+
+The current homepage presents KGT Ventures as the parent group behind Kavvi Sarees, Nivala Food, and Uphaarly. It adds a dedicated group introduction, a responsive venture ecosystem, distinct portfolio cards, and shared vision, mission, and values. The venture dropdown uses the same data as the public directory, detail pages, sitemap, and inquiry form. The founder profile, Kavvi archive, launch updates, and existing route aliases are still available. The homepage uses the confirmed public portfolio and avoids publishing new financial, growth, or launch-date claims.
+
+- **Venture pages.** Shared templates support brand-specific styling, stories, offerings, published links, available galleries, and inquiries that preselect the relevant venture. The existing Uphaarly mark is served where supplied. Other ventures use their names and supplied imagery.
+- **Search.** The homepage and venture pages publish an Organization and Brand graph. Public-route canonicals, absolute social images, and sitemap entries use the configured origin. [Schema.org brand property](https://schema.org/brand)
+- **Inquiries.** The contact form posts to `/api/inquiries`. The server validates the request, limits attempts, and returns success only after the email provider accepts it. The form retains values on failure and offers an email draft. Matching retries share a delivery key. [Resend sending API](https://resend.com/docs/api-reference/emails/send-email) · [Resend idempotency keys](https://resend.com/docs/dashboard/emails/idempotency-keys)
+
+### Run and deploy
+
+- `npm ci` installs the app. `npm run dev` starts Vite with the inquiry endpoint for development.
+- `npm run lint`, `npm test`, and `npm run build` verify and prerender the site.
+- Set `VITE_SITE_URL` to the verified HTTPS origin **before building**. Set `RESEND_API_KEY` and `INQUIRY_FROM` as server environment variables, using a sender on a verified Resend domain. `INQUIRY_TO` can override the published contact address. These settings are in [.env.example](.env.example).
+- Run `npm start` to serve the built site and the API together. The server defaults to port 4173 on loopback. For a hosted Node service, use its assigned `PORT` and set `HOST=0.0.0.0` where the platform requires it. Use HTTPS at the host or reverse proxy. Enable `INQUIRY_TRUST_PROXY` only when a trusted proxy overwrites `X-Forwarded-For`. The rate limits are per Node process.
+- A static host can continue to publish `dist/` if it resolves clean paths to directory index files and serves the provided 404. Route `/api/inquiries` to the Node endpoint on the same public origin for online submission. When delivery is unconfigured, the site displays the published email address and offers the draft workflow.
+
+Live provider credentials, a verified production origin, final legal policies, and recruiting listings were unavailable in this workspace. Testing used a stub for delivery. The footer continues to provide privacy and terms inquiry links using the published contact address.
+
+### Verification
+
+- Production build, lint, and all 11 automated test cases passed. The build prerendered 10 pages, including the custom 404. A separate build with an example origin verified the generated sitemap, robots directive, and canonical for the legacy Uphaarly URL.
+- Browser checks covered nine routes at six widths from 320 to 2560 px. The checked pages had zero horizontal overflow or unexpected browser errors. axe reported zero violations in the tested accessibility rules. Keyboard and mobile navigation, the archive, and venture deep links without JavaScript passed.
+- The production inquiry endpoint passed browser checks with a stub provider, including validation and venture preselection. With email delivery unconfigured, a direct privacy inquiry correctly preselected its topic, kept the entered values, and offered an editable email draft.
+- The final local mobile Lighthouse 13.8.0 run scored 93 for performance and 100 each for accessibility, best practices, and SEO. Largest Contentful Paint was 1.81 seconds, cumulative layout shift was 0.00024, and total transfer was about 404 kB. These measurements are from a local production build.
+
+### Corporate photography
+
+The built-in image generator supplied the [architectural hero](public/images/kgt-group-1536.avif) and [studio image](public/images/kgt-studio-840.avif). The site includes responsive AVIF and WebP variants, with a [dedicated mobile crop](public/images/kgt-group-portrait-820.avif).
+
+**Architectural hero prompt**
+
+> Use case: photorealistic-natural. Asset: cinematic homepage photograph for an Indian parent venture group, no text. A refined contemporary Indian sandstone studio courtyard at late afternoon. Beautiful geometric warm stone columns, broad low steps and a large square opening with quiet bright sky, a tall restrained living tree visible within the opening. In the forward right-hand half, long dark solid-wood plinth holds a small stack of terracotta and copper handwoven silk, a modest antique brass plate of scored traditional Thekua biscuits, and simple unbranded craft materials. Architecture and the still life are photographed as an elevated editorial metaphor for Indian craft and enterprise. Landscape 3:2 composition, right 60% holds the sunlit alcove, tree and still life, left 40% is nearly dark warm espresso shadow with no objects for white headline overlay. Keep the main objects composed so a right-side portrait crop works on mobile. Natural directional sunlight with gentle dusty atmosphere, rich real sandstone texture, restrained colour grading in caramel sandstone, copper and softened olive. Beautiful restrained luxury architectural photography, real tactile materials, understated and meticulously composed. No people, signs, lettering, logos, overlays, watermarks, generic office imagery, or invented product packaging.
+
+**Studio prompt**
+
+> Use case: photorealistic-natural. Editorial photograph for the About section of an independent Indian business group that develops consumer brands. A real contemporary design studio in India, quiet and tactile, photographed over a worktable from a slightly elevated angle. On a warm dark timber table, carefully arranged woven textile swatches, paper packaging prototypes with no text, and a small brass tasting dish with a few traditional scored Indian wheat biscuits. An open unmarked notebook and a sliver of a studio window frame suggest work in progress. Natural warm daylight, authentic restrained interior, no identifiable person, brown copper and cream palette with soft shadows. Vertical 4:5 composition, photographic naturalism, work surfaces and materials instead of finished products, no labels, legible text, logos or watermarks.
+
 ## Made of India creative redesign
 
 The homepage now opens with a full-width silk scene, oversized Newsreader typography, and a mobile crop composed around the silk’s movement. Its portfolio pairs offset editorial images with a compact Uphaarly preview. The Kavvi lookbook has a dark exhibition layout, and a handloom photograph introduces the approach section. An espresso, copper, and parchment palette carries through the inner pages, menus, forms, and footer.

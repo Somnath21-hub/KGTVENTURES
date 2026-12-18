@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router';
 import { pageMetadata, portfolioSchema, siteOrigin } from '../data/pageMetadata';
@@ -5,10 +6,13 @@ import { siteConfig } from '../data/siteConfig';
 
 export default function PageMeta() {
   const { pathname } = useLocation();
-  const { path, title, description, image, imageAlt, type, noindex } = pageMetadata(pathname);
+  const { path, title, description, image, imageAlt, type, noindex, structuredData } = useMemo(() => {
+    const metadata = pageMetadata(pathname);
+    const schema = portfolioSchema(metadata.path);
+    return { ...metadata, structuredData: schema && JSON.stringify(schema).replace(/</gu, '\\u003c') };
+  }, [pathname]);
   const url = path && siteOrigin ? siteOrigin + path : null;
   const socialImage = image && siteOrigin ? siteOrigin + image : null;
-  const structuredData = portfolioSchema(path);
 
   return (
     <Helmet defer={false}>
@@ -27,7 +31,7 @@ export default function PageMeta() {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       {socialImage && <meta name="twitter:image" content={socialImage} />}
-      {structuredData && <script type="application/ld+json">{JSON.stringify(structuredData).replace(/</gu, '\\u003c')}</script>}
+      {structuredData && <script type="application/ld+json">{structuredData}</script>}
     </Helmet>
   );
 }

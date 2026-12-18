@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { dialogStateChange } from '../lib/dialogEvents';
 
-export default function useSmoothScroll() {
+export default function useSmoothScroll(enabled = true) {
   const scroll = useRef(null);
 
   useEffect(() => {
-    if (navigator.connection?.saveData) return;
+    if (!enabled || navigator.connection?.saveData) return;
 
     const preference = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)');
     let disposed = false;
@@ -65,7 +65,7 @@ export default function useSmoothScroll() {
       document.removeEventListener(dialogStateChange, syncDialog);
       destroy();
     };
-  }, []);
+  }, [enabled]);
 
   return scroll;
 }

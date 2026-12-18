@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { memo, useId, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 import ArchiveGrid from './ArchiveGrid';
@@ -23,7 +23,7 @@ function renderImage(item, sizes) {
   );
 }
 
-export default function GallerySection() {
+export default memo(function GallerySection() {
   const titleId = useId();
   const [lightbox, setLightbox] = useState(null);
   const count = galleryItems.length;
@@ -69,4 +69,4 @@ export default function GallerySection() {
       </Container>
     </section>
   );
-}
+});

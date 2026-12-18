@@ -53,8 +53,12 @@ export default function Header() {
         }
       }}>
       <Container className="header-inner">
-        <Link to="/" className="wordmark" aria-label={`${siteConfig.name} home`}>
-          <img src="/kgt-wordmark.webp" alt="" width={186} height={98} />
+        <Link to="/" className="wordmark header-brand" aria-label={`${siteConfig.name} home`}>
+          <img src="/favicon.png" alt="" width={64} height={64} />
+          <span className="header-brand-name" aria-hidden="true">
+            <span>KGT</span>
+            <span>Ventures</span>
+          </span>
         </Link>
         <button ref={toggle} className="icon-button menu-toggle" type="button" aria-controls="primary-nav" aria-expanded={open}
           aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => {

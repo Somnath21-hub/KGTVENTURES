@@ -1,24 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import PageMeta from './components/PageMeta';
-import Home from './pages/Home';
-import About from './pages/About';
-import Brands from './pages/Brands';
-import BrandPage from './pages/BrandPage';
-import Founder from './pages/Founder';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
+import Preloader from './components/Preloader';
 import useSmoothScroll from './motion/useSmoothScroll';
+import { pageRoutes } from './routes';
 
-export default function App() {
+function RouteContent({ loading, smoothScroll }) {
   const { pathname, hash } = useLocation();
   const navigationType = useNavigationType();
   const previousPath = useRef(pathname);
-  const smoothScroll = useSmoothScroll();
-
   useEffect(() => {
+    if (loading) return;
     const pathChanged = previousPath.current !== pathname;
     previousPath.current = pathname;
     const scroller = smoothScroll.current;
@@ -51,23 +45,32 @@ export default function App() {
         return () => transition?.cancel();
       }
     }
-  }, [pathname, hash, navigationType, smoothScroll]);
+  }, [loading, pathname, hash, navigationType, smoothScroll]);
+
+  return (
+    <Routes>
+      {pageRoutes.map(({ path, Component, caseSensitive }) => (
+        <Route key={path} path={path} caseSensitive={caseSensitive} element={<Component />} />
+      ))}
+    </Routes>
+  );
+}
+
+export default function App() {
+  const [loading, setLoading] = useState(true);
+  const finishLoading = useCallback(() => setLoading(false), []);
+  const smoothScroll = useSmoothScroll(!loading);
 
   return (
     <div className="site">
       <PageMeta />
+      {loading && <Preloader onComplete={finishLoading} />}
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/brands" element={<Brands />} />
-          <Route path="/brands/:brandId" element={<BrandPage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/founder" element={<Founder />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
+          <RouteContent loading={loading} smoothScroll={smoothScroll} />
+        </Suspense>
       </main>
       <Footer />
     </div>

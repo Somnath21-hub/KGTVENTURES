@@ -1,6 +1,6 @@
 import { lazy, Suspense, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowUpRight, Gift, MapPin } from 'lucide-react';
+import { ArrowUpRight, Gift } from 'lucide-react';
 import { brands } from '../data/brands';
 import { siteConfig } from '../data/siteConfig';
 import ApproachSection from '../components/ApproachSection';
@@ -51,27 +51,20 @@ export default function Home() {
       <ApproachSection />
 
       <section id="founder" className="section founder-feature" tabIndex={-1}>
-        <Container className="founder-feature-layout">
-          <div className="founder-feature-intro" data-reveal>
-            <SectionHeading eyebrow="From the founder" title={founder.name} />
-          </div>
-
-          <figure className="founder-feature-portrait">
-            <div className="founder-feature-image" data-image-reveal>
+        <Container>
+          <div className="founder-feature-layout">
+            <figure className="founder-feature-portrait" data-image-reveal>
               <img src={founder.image} srcSet={`${founder.imageSmall} 420w, ${founder.image} 760w`}
-                sizes="(max-width: 759px) calc(100vw - 40px), 37vw"
+                sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 1280px) 32vw, 400px"
                 width={760} height={950} alt="Kunal Gupta seated at his desk in Ranchi" loading="lazy" decoding="async" />
-            </div>
-            <figcaption>
-              <span>{founder.role}</span>
-              <span><MapPin size={15} aria-hidden="true" /> {founder.location}</span>
-            </figcaption>
-          </figure>
+            </figure>
 
-          <div className="founder-feature-story" data-reveal>
-            <blockquote>“{founder.quote}”</blockquote>
-            <p className="section-description">{founder.shortBio}</p>
-            <Button variant="secondary" to="/founder">Meet the founder <ArrowUpRight size={17} aria-hidden="true" /></Button>
+            <div className="founder-feature-story" data-reveal>
+              <SectionHeading eyebrow="From the founder" title={founder.name} />
+              <p className="founder-feature-role">{founder.role}, {siteConfig.name}</p>
+              <blockquote>“{founder.quote}”</blockquote>
+              <Button variant="secondary" to="/founder">Meet the founder <ArrowUpRight size={17} aria-hidden="true" /></Button>
+            </div>
           </div>
         </Container>
       </section>

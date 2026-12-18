@@ -51,5 +51,6 @@ export default defineConfig(({ isPreview, mode }) => {
       previewRoutes,
     ],
     ssr: { noExternal: ['react-helmet-async'] },
+    build: { manifest: !isPreview },
   };
 });

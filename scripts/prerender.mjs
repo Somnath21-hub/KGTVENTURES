@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { publicPaths, renderRoute, siteOrigin } from '../dist-ssr/entry-server.js';
 
 const template = await readFile('dist/index.html', 'utf8');
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
 const headMarker = '<title data-rh="true">KGT Ventures</title>';
 const rootMarker = '<div id="root"></div>';
 if (!template.includes(headMarker) || !template.includes(rootMarker)) {
@@ -16,10 +17,31 @@ const destinations = [
   ['/404', 'dist/404.html'],
 ];
 
+function entryAssets(id, files = new Set(), styles = new Set()) {
+  const entry = manifest[id];
+  if (!entry || files.has(entry.file)) return { files, styles };
+  files.add(entry.file);
+  for (const css of entry.css ?? []) styles.add(css);
+  for (const imported of entry.imports ?? []) entryAssets(imported, files, styles);
+  return { files, styles };
+}
+
+const appAssets = entryAssets('index.html');
+
+function pageAssetLinks(moduleId) {
+  if (!manifest[moduleId]) throw new Error(`Missing build manifest entry for ${moduleId}`);
+  const { files, styles } = entryAssets(moduleId);
+  return [
+    ...[...files].filter((file) => !appAssets.files.has(file)).map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`),
+    ...[...styles].filter((file) => !appAssets.styles.has(file)).map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
+  ].join('\n');
+}
+
 await Promise.all(destinations.map(async ([path, filename]) => {
-  const { head, html, route } = renderRoute(path);
+  const { head, html, route, moduleId } = await renderRoute(path);
   const document = template
     .replace(headMarker, () => `${csp}\n${head}`)
+    .replace('</head>', () => `${pageAssetLinks(moduleId)}\n  </head>`)
     .replace(rootMarker, () => `<div id="root" data-route="${route}">${html}</div>`);
   await mkdir(dirname(filename), { recursive: true });
   await writeFile(filename, document);

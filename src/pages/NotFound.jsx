@@ -1,45 +1,18 @@
-import { Helmet } from 'react-helmet-async';
-import { siteConfig } from '../data/siteConfig';
-import Container from '../components/Container';
+import { ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
-import Reveal from '../components/Reveal';
+import Container from '../components/Container';
+import SectionHeading from '../components/SectionHeading';
 
-/**
- * Simple, on-brand 404 page.
- */
 export default function NotFound() {
-  const pageTitle = `Page Not Found | ${siteConfig.name}`;
-
   return (
-    <>
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content="The requested page could not be found." />
-        <meta name="robots" content="noindex" />
-      </Helmet>
-
-      <section className="bg-canvas/75 pb-28 pt-36 backdrop-blur-[2px] sm:pb-36 sm:pt-44">
-        <Container>
-          <Reveal>
-            <div className="mx-auto max-w-xl text-center">
-              <p className="font-sans text-xs font-medium uppercase tracking-[0.28em] text-accent">
-                404
-              </p>
-              <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
-                Page not found
-              </h1>
-              <p className="mt-4 font-sans text-base font-light leading-relaxed text-muted">
-                The page you are looking for does not exist or may have moved.
-              </p>
-              <div className="mt-8 flex justify-center">
-                <Button variant="primary" to="/">
-                  Back to {siteConfig.name}
-                </Button>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-    </>
+    <section className="section page-start not-found">
+      <Container>
+        <SectionHeading as="h1" eyebrow="404" title="Page not found" description="The page may have moved. You can return home or browse our ventures." />
+        <div className="button-row">
+          <Button to="/">Back to home <ArrowUpRight size={17} aria-hidden="true" /></Button>
+          <Button to="/brands" variant="secondary">Browse ventures</Button>
+        </div>
+      </Container>
+    </section>
   );
 }

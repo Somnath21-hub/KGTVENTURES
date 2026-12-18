@@ -1,8 +1,8 @@
 /**
  * Data-driven list of KGT Ventures subsidiary brands.
  *
- * Adding a new brand object to this array automatically renders a new card
- * on the Home page, the /brands directory, and enables its detail route at `href`.
+ * Each entry supplies the directory, navigation, ecosystem, inquiry selector,
+ * and venture detail route at `href`. Optional content renders when provided.
  */
 export const brands = [
   {
@@ -12,11 +12,18 @@ export const brands = [
     tagline: "Where Every Saree Tells a Story.",
     description:
       "Rising above patterns, fashion outside the box. Not just worn. Remembered. Classic sophistication meets modern style.",
+    portfolioDescription: "Banarasi silk, embroidered organza and contemporary sarees rooted in India’s weaving traditions.",
     status: "live",
     href: "/brands/kavvi-sarees",
     websiteUrl: "https://kavvi.in",
-    logo: "/kavvi-sarees.jpg",
-    imagePosition: "object-top",
+    archive: true,
+    philosophy: "Showcase Indian textile artistry through drapes that feel at home in a contemporary wardrobe.",
+    image: "/images/kavvi-sarees-760.webp",
+    imageSrcSet: "/images/kavvi-sarees-420.webp 420w, /images/kavvi-sarees-640.webp 640w, /images/kavvi-sarees-760.webp 760w",
+    featureSrcSet: "/images/kavvi-sarees-feature-460.avif 460w, /images/kavvi-sarees-feature-760.avif 760w",
+    imageAlt: "Woman wearing a bright orange saree in a sunlit courtyard",
+    width: 760,
+    height: 950,
     story: [
       "Kavvi Sarees celebrates India's extraordinary weaving heritage through curated Banarasi silk, embroidered organza, printed tussar, and contemporary linen silk drapes.",
       "Designed for modern women who appreciate textile artistry, bridal elegance, and thoughtful gifting—each collection pairs classic Indian craftsmanship with effortless contemporary poise.",
@@ -49,9 +56,16 @@ export const brands = [
     tagline: "Authentic Desi Snacks & Traditional Indian Foods.",
     description:
       "Traditional Thekua and authentic desi snacks from Jharkhand. Pure ghee, natural sweeteners, zero additives.",
+    portfolioDescription: "Traditional Thekua and regional snacks from Jharkhand, made with pure ghee and natural sweeteners.",
     status: "live",
     href: "/brands/nivala-food",
-    logo: "/nivala-food.jpg",
+    philosophy: "Keep the character of regional recipes by starting with familiar ingredients and small-batch preparation.",
+    image: "/images/nivala-food-760.webp",
+    imageSrcSet: "/images/nivala-food-420.webp 420w, /images/nivala-food-640.webp 640w, /images/nivala-food-760.webp 760w",
+    featureSrcSet: "/images/nivala-food-feature-460.avif 460w, /images/nivala-food-feature-760.avif 760w",
+    imageAlt: "Brass plate of traditional Indian sweets and savoury snacks",
+    width: 760,
+    height: 950,
     story: [
       "Born in Ranchi, Jharkhand, Nivala Food brings time-honoured regional recipes—led by traditional hand-crafted Thekua and authentic desi snacks—to households across India.",
       "Every batch is prepared with pure ghee, natural sweeteners, and zero artificial additives, preserving the honest warmth and flavour of home kitchens at modern D2C standards.",
@@ -80,8 +94,17 @@ export const brands = [
     category: "To be announced",
     tagline: "Something thoughtful is on its way.",
     description: "Our upcoming venture is currently in the making. Stay tuned.",
+    portfolioDescription: "Our next venture is in development. Sign up to hear when Uphaarly launches.",
     status: "coming-soon", // "live" | "coming-soon"
     href: "/brands/uphaarly",
-    logo: "/upharly-logo.jpg",
+    logo: "/images/uphaarly.webp",
+    image: "/images/uphaarly.webp",
+    imageAlt: "Uphaarly wordmark and wrapped gift emblem",
+    width: 640,
+    height: 450,
   },
 ];
+
+export function findBrand(id) {
+  return brands.find((brand) => brand.id === (id === 'upharly' ? 'uphaarly' : id));
+}

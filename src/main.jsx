@@ -5,6 +5,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import 'locomotive-scroll/locomotive-scroll.css';
 import App from './App';
 import { pageMetadata } from './data/pageMetadata';
+import { preparePage } from './routes';
 import './styles/index.css';
 import './styles/corporate.css';
 import './styles/venture-showcase.css';
@@ -21,10 +22,16 @@ const app = (
   </StrictMode>
 );
 
-const { path, noindex } = pageMetadata(window.location.pathname);
-const route = noindex ? '/404' : path;
-if (root.hasChildNodes() && root.dataset.route === route) {
-  hydrateRoot(root, app);
-} else {
-  createRoot(root).render(app);
+async function mount() {
+  const { pathname } = window.location;
+  await preparePage(pathname);
+  const { path, noindex } = pageMetadata(pathname);
+  const route = noindex ? '/404' : path;
+  if (root.hasChildNodes() && root.dataset.route === route) {
+    hydrateRoot(root, app);
+  } else {
+    createRoot(root).render(app);
+  }
 }
+
+mount().catch((error) => console.error('Unable to load the requested page.', error));

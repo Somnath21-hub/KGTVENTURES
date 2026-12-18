@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Expand, Pause, Play } from 'lucide-react';
 
 const reducedMotion = '(prefers-reduced-motion: reduce)';
@@ -19,6 +19,28 @@ function wrap(index, count) {
   return ((index % count) + count) % count;
 }
 
+const ArchiveTile = memo(function ArchiveTile({ item, itemIndex, visible, onOpen, renderImage }) {
+  return (
+    <li aria-hidden={!visible || undefined}>
+      <a className="archive-tile" href={item.image} tabIndex={visible ? undefined : -1}
+        aria-label={`Enlarge ${item.title}`} onClick={(event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          onOpen(itemIndex);
+        }}>
+        <span className="archive-tile-image">{renderImage(item, imageSizes)}</span>
+        <span className="archive-tile-caption">
+          <span className="archive-tile-copy">
+            <span className="archive-tile-category">{item.category.replace(/^Fashion · /u, '')}</span>
+            <span className="archive-tile-title">{item.title}</span>
+          </span>
+          <span className="archive-tile-enlarge" aria-hidden="true"><Expand size={16} /></span>
+        </span>
+      </a>
+    </li>
+  );
+});
+
 export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }) {
   const trackId = useId();
   const [enhanced, setEnhanced] = useState(false);
@@ -32,7 +54,15 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
   const [view, setView] = useState({ start: 0, visible: 1 });
   const [playing, setPlaying] = useState(false);
 
-  const slides = buffer ? [...items.slice(-buffer), ...items, ...items.slice(0, buffer)] : items;
+  const slides = useMemo(
+    () => buffer ? [...items.slice(-buffer), ...items, ...items.slice(0, buffer)] : items,
+    [buffer, items],
+  );
+
+  const openItem = useCallback((index) => {
+    setPlaying(false);
+    onOpen(index);
+  }, [onOpen]);
 
   const advance = useCallback((direction) => {
     const track = trackRef.current;
@@ -200,26 +230,8 @@ export default function ArchiveGrid({ items, onOpen, lightboxOpen, renderImage }
           {slides.map((item, index) => {
             const itemIndex = wrap(index - buffer, count);
             const visible = !buffer || (index >= view.start && index < view.start + view.visible);
-            return (
-              <li key={index - buffer} aria-hidden={!visible || undefined}>
-                <a className="archive-tile" href={item.image} tabIndex={visible ? undefined : -1}
-                  aria-label={`Enlarge ${item.title}`} onClick={(event) => {
-                    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-                    event.preventDefault();
-                    setPlaying(false);
-                    onOpen(itemIndex);
-                  }}>
-                  <span className="archive-tile-image">{renderImage(item, imageSizes)}</span>
-                  <span className="archive-tile-caption">
-                    <span className="archive-tile-copy">
-                      <span className="archive-tile-category">{item.category.replace(/^Fashion · /u, '')}</span>
-                      <span className="archive-tile-title">{item.title}</span>
-                    </span>
-                    <span className="archive-tile-enlarge" aria-hidden="true"><Expand size={16} /></span>
-                  </span>
-                </a>
-              </li>
-            );
+            return <ArchiveTile key={index - buffer} item={item} itemIndex={itemIndex} visible={visible}
+              onOpen={openItem} renderImage={renderImage} />;
           })}
         </ul>
       </div>

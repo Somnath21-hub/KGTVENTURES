@@ -34,18 +34,27 @@ export const brands = [
         name: "Woven Banarasi Silk",
         subtitle: "Curated heritage zari drapes for weddings & timeless occasions.",
         price: "From ₹3,699",
+        image: "/images/gallery-kavvi-stillness-760.webp",
+        imageSrcSet: "/images/gallery-kavvi-stillness-360.webp 360w, /images/gallery-kavvi-stillness-480.webp 480w, /images/gallery-kavvi-stillness-760.webp 760w",
+        imageAlt: "Kavvi lookbook portrait in antique gold brocade with a vermilion border",
       },
       {
         id: "kavvi-organza",
         name: "Embroidered Organza",
         subtitle: "Lightweight sheer silhouettes with delicate handcrafted motifs.",
         price: "Curated Collection",
+        image: "/images/gallery-kavvi-timeless-760.webp",
+        imageSrcSet: "/images/gallery-kavvi-timeless-360.webp 360w, /images/gallery-kavvi-timeless-480.webp 480w, /images/gallery-kavvi-timeless-760.webp 760w",
+        imageAlt: "Kavvi lookbook portrait in a sheer crimson organza saree",
       },
       {
         id: "kavvi-tussar",
         name: "Printed Tussar & Linen Silk",
         subtitle: "Breathable everyday luxury woven for understated poise.",
         price: "Up to ₹16,999",
+        image: "/images/kavvi-sarees-760.webp",
+        imageSrcSet: "/images/kavvi-sarees-420.webp 420w, /images/kavvi-sarees-640.webp 640w, /images/kavvi-sarees-760.webp 760w",
+        imageAlt: "Woman wearing a bright printed orange saree in a sunlit courtyard",
       },
     ],
   },
@@ -75,16 +84,25 @@ export const brands = [
         id: "nivala-thekua",
         name: "Signature Pure-Ghee Thekua",
         subtitle: "Jharkhand's beloved crisp, caramelized traditional delicacy.",
+        image: "/images/nivala-thekua-520.webp",
+        imageSrcSet: "/images/nivala-thekua-360.webp 360w, /images/nivala-thekua-520.webp 520w, /images/nivala-thekua-760.webp 760w",
+        imageAlt: "Illustrative serving of golden, hand-patterned Thekua on a brass plate",
       },
       {
         id: "nivala-namkeen",
         name: "Artisanal Desi Namkeen",
         subtitle: "Small-batch spiced savouries crafted from heritage recipes.",
+        image: "/images/nivala-namkeen-520.webp",
+        imageSrcSet: "/images/nivala-namkeen-360.webp 360w, /images/nivala-namkeen-520.webp 520w, /images/nivala-namkeen-760.webp 760w",
+        imageAlt: "Illustrative bowl of traditional Indian sev and savoury namkeen",
       },
       {
         id: "nivala-regional",
         name: "Regional Delicacy Hampers",
         subtitle: "Thoughtful festive and family assortments with zero additives.",
+        image: "/images/nivala-hampers-520.webp",
+        imageSrcSet: "/images/nivala-hampers-360.webp 360w, /images/nivala-hampers-520.webp 520w, /images/nivala-hampers-760.webp 760w",
+        imageAlt: "Illustrative woven basket filled with Thekua, mathri and savoury snacks",
       },
     ],
   },
@@ -107,4 +125,9 @@ export const brands = [
 
 export function findBrand(id) {
   return brands.find((brand) => brand.id === (id === 'upharly' ? 'uphaarly' : id));
+}
+
+export function brandInquiryUrl(brand) {
+  const topic = brand.status === 'coming-soon' ? 'general' : 'products';
+  return `/contact?venture=${encodeURIComponent(brand.id)}&topic=${topic}`;
 }

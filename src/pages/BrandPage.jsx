@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { findBrand } from '../data/brands';
+import { brandInquiryUrl, findBrand } from '../data/brands';
 import Button from '../components/Button';
 import Container from '../components/Container';
 import GallerySection from '../components/GallerySection';
@@ -14,7 +14,8 @@ export default function BrandPage() {
   if (!brand) return <NotFound />;
 
   const comingSoon = brand.status === 'coming-soon';
-  const inquiryUrl = `/contact?venture=${encodeURIComponent(brand.id)}&topic=${comingSoon ? 'general' : 'products'}`;
+  const inquiryUrl = brandInquiryUrl(brand);
+
   const sizes = '(max-width: 759px) calc(100vw - 40px), (max-width: 1500px) 44vw, 650px';
 
   return (

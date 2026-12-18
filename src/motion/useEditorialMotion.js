@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { dialogStateChange } from '../lib/dialogEvents';
 
 export default function useEditorialMotion(ref) {
   useEffect(() => {
@@ -13,10 +14,11 @@ export default function useEditorialMotion(ref) {
     let cancelIdle;
 
     function start() {
-      if (cancelled || loading || !motion.matches) return;
+      cancelIdle?.();
+      cancelIdle = undefined;
+      if (cancelled || loading || !motion.matches || document.querySelector('.site-preloader[open]')) return;
       loading = true;
       window.removeEventListener('scroll', start);
-      cancelIdle?.();
       import('./editorialMotion.js').then(({ setupEditorialMotion }) => {
         if (!cancelled) cleanup = setupEditorialMotion(scope);
       }).catch(() => {
@@ -25,7 +27,7 @@ export default function useEditorialMotion(ref) {
     }
 
     function schedule() {
-      if (!desktop.matches || !motion.matches || loading || cancelIdle) return;
+      if (!desktop.matches || !motion.matches || loading || cancelIdle || document.querySelector('.site-preloader[open]')) return;
       if (typeof window.requestIdleCallback === 'function') {
         const id = window.requestIdleCallback(start, { timeout: 1800 });
         cancelIdle = () => window.cancelIdleCallback(id);
@@ -39,12 +41,14 @@ export default function useEditorialMotion(ref) {
     else window.addEventListener('load', schedule, { once: true });
     window.addEventListener('scroll', start, { passive: true });
     motion.addEventListener('change', schedule);
+    document.addEventListener(dialogStateChange, schedule);
 
     return () => {
       cancelled = true;
       window.removeEventListener('load', schedule);
       window.removeEventListener('scroll', start);
       motion.removeEventListener('change', schedule);
+      document.removeEventListener(dialogStateChange, schedule);
       cancelIdle?.();
       cleanup?.();
     };

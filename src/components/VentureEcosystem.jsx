@@ -5,14 +5,28 @@ import { brands } from '../data/brands';
 import { siteConfig } from '../data/siteConfig';
 import Container from './Container';
 import SectionHeading from './SectionHeading';
+import VenturePicture from './VenturePicture';
 
 const ventureIcons = { 'kavvi-sarees': Shirt, 'nivala-food': CookingPot, uphaarly: Sparkles, future: Plus };
 const branches = [...brands, {
   id: 'future',
   name: 'Future ventures',
+  category: 'Partnerships',
   portfolioDescription: 'We welcome inquiries from makers, retailers, and distributors interested in building with KGT Ventures.',
   href: '/contact?topic=partnership',
+  image: '/images/kgt-studio-480.webp',
+  imageSrcSet: '/images/kgt-studio-480.webp 480w, /images/kgt-studio-840.webp 840w',
+  imageAlt: 'Textile swatches, product packaging and traditional biscuits on a studio worktable',
+  width: 840,
+  height: 1050,
 }];
+
+const nodeSizes = '(max-width: 899px) 40vw, (max-width: 1536px) 20vw, 285px';
+const previewSizes = '(max-width: 899px) calc(100vw - 72px), (max-width: 1536px) 32vw, 440px';
+
+function ventureCategory(venture) {
+  return venture.status === 'coming-soon' ? 'In development' : venture.category;
+}
 
 export default function VentureEcosystem() {
   const [selected, setSelected] = useState(0);
@@ -38,8 +52,11 @@ export default function VentureEcosystem() {
         <div className="ecosystem-diagram" data-ecosystem>
           <div className="ecosystem-map">
             <Link to="/about" className="ecosystem-parent">
-              <img src="/kgt-wordmark.webp" width={186} height={98} alt={siteConfig.name} loading="lazy" />
-              <span>Parent group <ArrowUpRight size={15} aria-hidden="true" /></span>
+              <img src="/kgt-logo-384.webp" width={384} height={450} alt="" loading="lazy" decoding="async" />
+              <span className="ecosystem-parent-copy">
+                <strong>{siteConfig.name}</strong>
+                <span>Parent group <ArrowUpRight size={15} aria-hidden="true" /></span>
+              </span>
             </Link>
             <div className="ecosystem-branches" role="tablist" aria-label="Ventures in the group" ref={tabs}>
               {branches.map((venture, index) => {
@@ -49,8 +66,15 @@ export default function VentureEcosystem() {
                     id={`venture-tab-${venture.id}`} aria-controls={`venture-preview-${venture.id}`}
                     aria-selected={selected === index} tabIndex={selected === index ? 0 : -1}
                     onClick={() => setSelected(index)} onKeyDown={(event) => handleTabKey(event, index)}>
-                    <Icon size={19} strokeWidth={1.65} aria-hidden="true" />
-                    <span>{venture.name}</span>
+                    <span className="ecosystem-node-media" aria-hidden="true">
+                      <VenturePicture brand={venture} sizes={nodeSizes} decorative />
+                    </span>
+                    <span className="ecosystem-node-copy">
+                      <span className="ecosystem-node-category">{ventureCategory(venture)}</span>
+                      <span className="ecosystem-node-title">
+                        {venture.name}<Icon size={20} strokeWidth={1.65} aria-hidden="true" />
+                      </span>
+                    </span>
                   </button>
                 );
               })}
@@ -59,11 +83,12 @@ export default function VentureEcosystem() {
           {branches.map((venture, index) => (
             <div className="ecosystem-preview" role="tabpanel" key={venture.id} data-venture={venture.id}
               id={`venture-preview-${venture.id}`} aria-labelledby={`venture-tab-${venture.id}`} hidden={selected !== index}>
-              <div>
-                {venture.status && <p className="eyebrow">{venture.status === 'coming-soon' ? 'In development' : venture.category}</p>}
-                <h3>{venture.name}</h3>
+              <div className="ecosystem-preview-media">
+                <VenturePicture brand={venture} sizes={previewSizes} />
               </div>
               <div className="ecosystem-preview-story">
+                <p className="eyebrow">{ventureCategory(venture)}</p>
+                <h3>{venture.name}</h3>
                 <p>{venture.portfolioDescription ?? venture.description}</p>
                 <Link className="text-link" to={venture.href}>
                   {venture.status ? `Explore ${venture.name}` : 'Discuss a partnership'} <ArrowUpRight size={17} aria-hidden="true" />

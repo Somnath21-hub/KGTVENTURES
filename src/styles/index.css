@@ -193,9 +193,9 @@ main:focus, section[tabindex="-1"]:focus, .form-draft h3:focus { outline: none; 
 .wordmark img { width: 5.15rem; }
 .header-brand { gap: .4rem; }
 .header-brand img { width: 3.6rem; height: auto; flex: none; }
-.header-brand-name, .preloader-wordmark { display: grid; justify-items: start; gap: .22rem; line-height: 1; }
-.header-brand-name span:first-child, .preloader-wordmark span:first-child { font-family: var(--display); font-size: 1.3rem; letter-spacing: .13em; }
-.header-brand-name span:last-child, .preloader-wordmark span:last-child { color: var(--gold); font-size: .6rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.header-brand-name, .footer-brand-name, .preloader-wordmark { display: grid; justify-items: start; gap: .22rem; line-height: 1; }
+:is(.header-brand-name, .footer-brand-name, .preloader-wordmark) span:first-child { font-family: var(--display); font-size: 1.3rem; letter-spacing: .13em; }
+:is(.header-brand-name, .footer-brand-name, .preloader-wordmark) span:last-child { color: var(--gold); font-size: .6rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
 .primary-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; }
 .primary-links { display: flex; align-items: center; justify-content: center; gap: clamp(1.15rem, 3.2vw, 3.4rem); }
 .primary-nav a {
@@ -694,6 +694,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .offer-dialog > .button { margin-top: .85rem; }
 .site-footer { border-top: 1px solid var(--line); background: #140d0b; font-size: .88rem; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem 2rem; padding-block: clamp(2rem, 5vw, 3.9rem); }
+.footer-brand { gap: .7rem; }
+.footer-brand img { flex: none; width: 3.45rem; height: auto; }
+.footer-brand-name span:first-child { font-size: 1.55rem; }
+.footer-brand-name span:last-child { font-size: .68rem; }
 .footer-intro p { margin-top: .65rem; max-width: 32ch; color: var(--muted); }
 .footer-intro .text-link { overflow-wrap: anywhere; }
 .site-footer nav ul { list-style: none; padding: 0; margin-top: .45rem; }

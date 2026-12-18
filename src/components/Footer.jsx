@@ -10,8 +10,12 @@ export default function Footer() {
       <Container>
         <div className="footer-grid">
           <div className="footer-intro">
-            <Link to="/" className="wordmark" aria-label="KGT Ventures home">
-              <img src="/kgt-wordmark.webp" alt="" width={186} height={98} loading="lazy" />
+            <Link to="/" className="wordmark footer-brand" aria-label={`${siteConfig.name} home`}>
+              <img src="/kgt-logo-384.webp" alt="" width={384} height={450} loading="lazy" decoding="async" />
+              <span className="footer-brand-name" aria-hidden="true">
+                <span>KGT</span>
+                <span>Ventures</span>
+              </span>
             </Link>
             <p>An independent Indian parent group building distinct consumer brands from Ranchi, Jharkhand.</p>
             <a className="text-link" href={`mailto:${siteConfig.contact.email}`}>

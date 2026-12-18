@@ -1,0 +1,87 @@
+.nivala-page {
+  --nivala-olive: #26291b;
+  --nivala-gold: #edce8f;
+  --nivala-cream: #faf3e5;
+}
+
+.nivala-hero {
+  padding-block: clamp(1.15rem, 2.8vw, 2.25rem) clamp(2.75rem, 5.6vw, 5.25rem);
+  background: radial-gradient(ellipse at 72% 44%, #535237 0%, transparent 67%), var(--nivala-olive);
+  --ink: #fff2da;
+  --muted: #d9cfb5;
+  --gold: var(--nivala-gold);
+  --control-line: #a6a078;
+  --panel: #3c402a;
+  color: var(--ink);
+}
+.nivala-back-link { margin-bottom: clamp(1rem, 2.25vw, 2rem); color: var(--ink); font-weight: 550; }
+.nivala-hero-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); align-items: center; gap: clamp(1.4rem, 5vw, 5.5rem); }
+.nivala-hero-copy { min-width: 0; padding-block: 1.5rem; }
+.nivala-hero-copy .eyebrow { margin-bottom: clamp(1.1rem, 2.7vw, 2.3rem); }
+.nivala-title { font-size: clamp(4.4rem, 8.6vw, 8.55rem); letter-spacing: -.05em; line-height: .92; text-wrap: initial; }
+.nivala-title em { display: block; color: var(--nivala-gold); }
+.nivala-tagline { margin-top: clamp(1.5rem, 3vw, 2.5rem); font-family: var(--display); font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2; letter-spacing: -.025em; }
+.nivala-hero-description { max-width: 40ch; margin-top: 1rem; color: var(--muted); font-size: clamp(.98rem, 1.32vw, 1.12rem); }
+.nivala-actions { gap: .65rem; margin-top: clamp(1.3rem, 3vw, 2.3rem); }
+.nivala-page .button--primary { background: var(--nivala-gold); border-color: var(--nivala-gold); color: #292a19; }
+.nivala-page .button--primary:hover { background: #ffe9b5; border-color: #ffe9b5; }
+.nivala-hero-photo { padding: clamp(.3rem, .75vw, .6rem); border: 1px solid #aaa16f; background: #323523; box-shadow: 0 1.5rem 4rem #13170e55; }
+.nivala-hero-photo picture { display: block; aspect-ratio: 1.12; overflow: hidden; border: 1px solid #958764; }
+.nivala-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+.nivala-standards { border-block: 1px solid #c2b38f; background: #e9ddc3; color: #41432b; }
+.nivala-standards ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; }
+.nivala-standards li { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 5.1rem; gap: .65rem; padding: .85rem; font-size: clamp(.86rem, 1.25vw, 1.03rem); font-weight: 600; text-align: center; }
+.nivala-standards li + li { border-inline-start: 1px solid #cbbd9c; }
+.nivala-standards svg { color: #6b6f40; }
+
+.nivala-page .section--paper { --gold: #62633d; --ink: #303222; --muted: #605c4b; --line: #d1c2a4; color: var(--ink); }
+.nivala-products { background: var(--nivala-cream); }
+.nivala-section-top { align-items: end; }
+.nivala-section-top .text-link { margin-bottom: .2rem; }
+.nivala-product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.95rem, 2.45vw, 2.35rem); margin-top: clamp(1.4rem, 3.8vw, 3.25rem); }
+.nivala-product-card { display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--line); }
+.nivala-product-image { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #c5ad85; border: 1px solid #c5ad85; }
+.nivala-product-image img { width: 100%; height: 100%; object-fit: cover; }
+.nivala-product-copy { padding: clamp(1rem, 2vw, 1.75rem) 0 1.45rem; }
+.nivala-product-copy h3 { max-width: 20ch; font-size: clamp(1.8rem, 2.85vw, 2.7rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: initial; }
+.nivala-product-copy p { max-width: 35ch; margin-top: .6rem; color: var(--muted); font-size: .97rem; }
+.nivala-image-note { margin-top: .85rem; color: var(--muted); font-size: .78rem; }
+
+.nivala-story { background: linear-gradient(135deg, #ebdec4, #f4ebd8 65%); }
+.nivala-story-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(1.6rem, 6vw, 6rem); }
+.nivala-story-photo { aspect-ratio: 1.08; overflow: hidden; border: 1px solid #aa9773; outline: 1px solid #aa977385; outline-offset: .5rem; }
+.nivala-story-photo picture { display: block; height: 100%; }
+.nivala-story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.nivala-story-copy .section-title { max-width: 15ch; font-size: clamp(2.65rem, 4.5vw, 4.75rem); }
+.nivala-story-copy .prose { margin-top: 1.25rem; font-size: clamp(.98rem, 1.35vw, 1.12rem); }
+.nivala-story-copy blockquote { margin-top: 1.65rem; padding-left: 1rem; border-left: 1px solid #9b946d; color: var(--gold); font-size: clamp(1.35rem, 2.2vw, 2rem); font-style: italic; line-height: 1.3; }
+
+.nivala-contact { background: radial-gradient(ellipse at 80% 10%, #4a4c30, transparent 60%), var(--nivala-olive); --gold: var(--nivala-gold); color: #fff2da; }
+.nivala-contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem 3rem; }
+.nivala-contact-layout .section-title { max-width: 19ch; font-size: clamp(2.65rem, 4.5vw, 4.5rem); }
+
+@media (max-width: 899px) {
+  .nivala-hero-layout { grid-template-columns: 1fr; gap: 1.25rem; }
+  .nivala-hero-photo { grid-row: 1; max-width: 48rem; }
+  .nivala-hero-photo picture { aspect-ratio: 1.35; }
+  .nivala-hero-copy { max-width: 38rem; padding-block: .25rem 0; }
+  .nivala-title { font-size: clamp(3.7rem, 10.7vw, 7rem); line-height: 1; }
+  .nivala-title em { display: inline; }
+  .nivala-tagline { margin-top: 1rem; }
+  .nivala-product-copy h3 { font-size: clamp(1.45rem, 3.3vw, 2.2rem); }
+  .nivala-story-layout, .nivala-contact-layout { grid-template-columns: 1fr; }
+  .nivala-story-photo { aspect-ratio: 1.42; }
+  .nivala-contact-layout .button { justify-self: start; }
+}
+
+@media (max-width: 599px) {
+  .nivala-hero-photo picture { aspect-ratio: 1.14; }
+  .nivala-standards .site-container { padding-inline: .3rem; }
+  .nivala-standards li { flex-direction: column; justify-content: start; gap: .35rem; padding: .75rem .4rem; font-size: .75rem; }
+  .nivala-standards svg { width: 20px; height: 20px; }
+  .nivala-product-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+  .nivala-product-copy h3 { font-size: 2.1rem; }
+  .nivala-story-photo { outline-offset: .3rem; }
+  .nivala-section-top { gap: .5rem; }
+}

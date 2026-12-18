@@ -1,350 +1,191 @@
-import { useEffect, useId, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { ArrowUpRight, CheckCircle2, Mail, MapPin } from 'lucide-react';
+import { brands, findBrand } from '../data/brands';
 import { siteConfig } from '../data/siteConfig';
-import Container from '../components/Container';
-import SectionHeading from '../components/SectionHeading';
+import { describeInquiry, fieldLimits, inquiryTypes, validateInquiry } from '../lib/inquiry';
 import Button from '../components/Button';
-import Reveal from '../components/Reveal';
+import Container from '../components/Container';
+import EmailDraft from '../components/EmailDraft';
+import SectionHeading from '../components/SectionHeading';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ventureOptions = [{ id: '', label: 'KGT Ventures / no preference' }, ...brands.map(({ id, name }) => ({ id, label: name }))];
+const fields = [
+  { name: 'name', label: 'Full name', autoComplete: 'name', required: true },
+  { name: 'email', label: 'Email address', type: 'email', autoComplete: 'email', required: true },
+  { name: 'phone', label: 'Phone number (optional)', type: 'tel', autoComplete: 'tel' },
+  { name: 'venture', label: 'Interested venture', options: ventureOptions },
+  { name: 'type', label: 'Inquiry type', options: [{ id: '', label: 'Select an inquiry type' }, ...inquiryTypes], required: true },
+  { name: 'message', label: 'Message', rows: 6, required: true },
+];
 
-const TOPIC_SUBJECTS = {
-  privacy: 'Privacy Inquiry',
-  terms: 'Terms Inquiry',
-};
-
-/**
- * Contact page featuring a validated client-side inquiry form and contact details block.
- */
-export default function Contact() {
-  const [searchParams] = useSearchParams();
-  const baseId = useId();
-
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
+function ContactForm({ initialType, initialVenture }) {
+  const id = useId();
+  const [values, setValues] = useState({
+    name: '', email: '', phone: '', venture: '', type: '', message: '',
   });
   const [errors, setErrors] = useState({});
-  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [state, setState] = useState('editing');
+  const requestId = useRef(null);
+  const form = useRef(null);
+  const success = useRef(null);
+  const returningFromDraft = useRef(false);
 
   useEffect(() => {
-    const topic = searchParams.get('topic');
-    if (topic && TOPIC_SUBJECTS[topic]) {
-      setFormData((prev) => ({
-        ...prev,
-        subject: prev.subject || TOPIC_SUBJECTS[topic],
-      }));
+    // The prerendered contact page is shared by every query string.
+    if (initialVenture || initialType) {
+      setValues((current) => ({ ...current, venture: initialVenture, type: initialType }));
     }
-  }, [searchParams]);
+  }, [initialVenture, initialType]);
 
-  const validate = (values) => {
-    const nextErrors = {};
-    if (!values.name.trim()) {
-      nextErrors.name = 'Please enter your name.';
+  useEffect(() => {
+    if (state === 'sent') success.current?.focus();
+    if (state === 'editing' && returningFromDraft.current) {
+      returningFromDraft.current = false;
+      form.current?.elements.namedItem('message')?.focus();
     }
-    if (!values.email.trim()) {
-      nextErrors.email = 'Please enter your email address.';
-    } else if (!EMAIL_REGEX.test(values.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (!values.subject.trim()) {
-      nextErrors.subject = 'Please enter a subject.';
-    }
-    if (!values.message.trim()) {
-      nextErrors.message = 'Please enter your message.';
-    } else if (values.message.trim().length < 10) {
-      nextErrors.message = 'Please share a bit more detail (at least 10 characters).';
-    }
-    return nextErrors;
-  };
+  }, [state]);
 
-  const handleChange = (field) => (event) => {
-    const value = event.target.value;
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: '' }));
-    }
-  };
-
-  const handleSubmit = (event) => {
+  async function submit(event) {
     event.preventDefault();
-    const validationErrors = validate(formData);
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    if (state === 'sending') return;
+    const { values: normalized, errors: validation } = validateInquiry(values);
+    const firstInvalid = fields.find(({ name }) => validation[name]);
+    setErrors(validation);
+    if (firstInvalid) {
+      form.current.elements.namedItem(firstInvalid.name).focus();
       return;
     }
 
-    // Placeholder submit handler (no backend)
-    setErrors({});
-    setSubmitted(true);
-  };
+    const website = new FormData(event.currentTarget).get('website');
+    requestId.current ??= window.crypto?.randomUUID?.();
+    setError('');
+    setState('sending');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12_000);
+    try {
+      const response = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...normalized, requestId: requestId.current, website }),
+        signal: controller.signal,
+      });
+      const result = await response.json().catch(() => null);
+      if (response.status === 202 && result?.accepted === true) {
+        setState('sent');
+        return;
+      }
+      setErrors(result?.fields ?? {});
+      setError(result?.error || 'Online inquiries are unavailable. You can send your message by email.');
+    } catch {
+      setError('We couldn’t confirm delivery. Retry the form or send your message by email.');
+    } finally {
+      window.clearTimeout(timeout);
+    }
+    setState('editing');
+  }
 
-  const handleReset = () => {
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setErrors({});
-    setSubmitted(false);
-  };
+  if (state === 'sent') {
+    return (
+      <div className="contact-confirmation" role="status">
+        <CheckCircle2 size={28} aria-hidden="true" />
+        <h3 ref={success} tabIndex={-1}>Thank you. Your inquiry has been accepted.</h3>
+        <p>We’ll use {values.email.trim()} to respond.</p>
+      </div>
+    );
+  }
 
-  const pageTitle = `Contact | ${siteConfig.name}`;
-  const pageDescription = `Get in touch with ${siteConfig.name} (${siteConfig.legalName}) for partnerships, venture inquiries, or general questions.`;
-
-  const inputClasses =
-    'mt-2 w-full rounded-brand border border-white/15 bg-white/[0.04] px-4 py-3 font-sans text-sm text-ink placeholder:text-muted transition-colors focus:border-accent focus:outline-none sm:text-base';
+  if (state === 'draft') {
+    return <EmailDraft {...describeInquiry(validateInquiry(values).values)} onEdit={() => {
+      returningFromDraft.current = true;
+      setState('editing');
+    }} />;
+  }
 
   return (
-    <>
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${siteConfig.siteUrl}/contact`} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={pageTitle} />
-        <meta name="twitter:description" content={pageDescription} />
-      </Helmet>
-
-      <section className="bg-canvas/75 pb-24 pt-32 backdrop-blur-[2px] sm:pb-32 sm:pt-40">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              eyebrow="Contact"
-              title="Get in Touch"
-              description="Whether you are a craft partner, creator, or curious customer, we would love to hear from you."
-            />
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Contact form */}
-            <div className="lg:col-span-7">
-              <Reveal>
-                {submitted ? (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="glass-card rounded-brand p-8 sm:p-10"
-                  >
-                    <CheckCircle2 className="h-7 w-7 text-accent" aria-hidden="true" />
-                    <h2 className="mt-4 font-serif text-2xl font-medium text-ink">
-                      Message received
-                    </h2>
-                    <p className="mt-2 font-sans text-base font-light leading-relaxed text-muted">
-                      Thank you, <span className="font-medium text-ink">{formData.name}</span>.
-                      Your inquiry regarding &ldquo;{formData.subject}&rdquo; has been recorded. We
-                      will respond at <span className="font-medium text-ink">{formData.email}</span>{' '}
-                      shortly.
-                    </p>
-                    <div className="mt-6">
-                      <Button variant="secondary" size="sm" onClick={handleReset}>
-                        Send another message
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="glass-card space-y-6 rounded-brand p-6 sm:p-8"
-                  >
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor={`${baseId}-name`}
-                          className="block font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80"
-                        >
-                          Name
-                        </label>
-                        <input
-                          id={`${baseId}-name`}
-                          type="text"
-                          name="name"
-                          autoComplete="name"
-                          value={formData.name}
-                          onChange={handleChange('name')}
-                          placeholder="Your full name"
-                          aria-invalid={Boolean(errors.name)}
-                          aria-describedby={errors.name ? `${baseId}-name-err` : undefined}
-                          className={inputClasses}
-                        />
-                        {errors.name && (
-                          <p
-                            id={`${baseId}-name-err`}
-                            role="alert"
-                            className="mt-1.5 text-sm text-red-400"
-                          >
-                            {errors.name}
-                          </p>
-                        )}
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor={`${baseId}-email`}
-                          className="block font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80"
-                        >
-                          Email
-                        </label>
-                        <input
-                          id={`${baseId}-email`}
-                          type="email"
-                          name="email"
-                          autoComplete="email"
-                          value={formData.email}
-                          onChange={handleChange('email')}
-                          placeholder="you@example.com"
-                          aria-invalid={Boolean(errors.email)}
-                          aria-describedby={errors.email ? `${baseId}-email-err` : undefined}
-                          className={inputClasses}
-                        />
-                        {errors.email && (
-                          <p
-                            id={`${baseId}-email-err`}
-                            role="alert"
-                            className="mt-1.5 text-sm text-red-400"
-                          >
-                            {errors.email}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor={`${baseId}-subject`}
-                        className="block font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80"
-                      >
-                        Subject
-                      </label>
-                      <input
-                        id={`${baseId}-subject`}
-                        type="text"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange('subject')}
-                        placeholder="How can we help?"
-                        aria-invalid={Boolean(errors.subject)}
-                        aria-describedby={errors.subject ? `${baseId}-subject-err` : undefined}
-                        className={inputClasses}
-                      />
-                      {errors.subject && (
-                        <p
-                          id={`${baseId}-subject-err`}
-                          role="alert"
-                          className="mt-1.5 text-sm text-red-400"
-                        >
-                          {errors.subject}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor={`${baseId}-message`}
-                        className="block font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80"
-                      >
-                        Message
-                      </label>
-                      <textarea
-                        id={`${baseId}-message`}
-                        name="message"
-                        rows={5}
-                        value={formData.message}
-                        onChange={handleChange('message')}
-                        placeholder="Tell us a little about your inquiry..."
-                        aria-invalid={Boolean(errors.message)}
-                        aria-describedby={errors.message ? `${baseId}-message-err` : undefined}
-                        className={inputClasses}
-                      />
-                      {errors.message && (
-                        <p
-                          id={`${baseId}-message-err`}
-                          role="alert"
-                          className="mt-1.5 text-sm text-red-400"
-                        >
-                          {errors.message}
-                        </p>
-                      )}
-                    </div>
-
-                    <Button type="submit" variant="primary">
-                      Send Message
-                    </Button>
-                  </form>
-                )}
-              </Reveal>
-            </div>
-
-            {/* Direct contact details (placeholders from siteConfig.js) */}
-            <div className="lg:col-span-5">
-              <Reveal delay={0.08}>
-                <div className="glass-card rounded-brand p-7 sm:p-8">
-                  <p className="font-sans text-[11px] font-medium uppercase tracking-[0.25em] text-accent">
-                    Direct Reach
-                  </p>
-                  <h2 className="mt-3 font-serif text-2xl font-medium text-ink">
-                    {siteConfig.name}
-                  </h2>
-                  <p className="mt-1 font-sans text-sm font-light text-muted">
-                    {siteConfig.legalName}
-                  </p>
-
-                  {/* PLACEHOLDER: Update contact details in src/data/siteConfig.js */}
-                  <dl className="mt-8 space-y-6 text-sm">
-                    <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-brand border border-white/10 bg-canvas">
-                        <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <dt className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80">
-                          Email
-                        </dt>
-                        <dd className="mt-1 font-light text-muted">
-                          <a
-                            href={`mailto:${siteConfig.contact.email}`}
-                            className="transition-colors hover:text-accent"
-                          >
-                            {siteConfig.contact.email}
-                          </a>
-                        </dd>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-brand border border-white/10 bg-canvas">
-                        <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <dt className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80">
-                          Phone
-                        </dt>
-                        <dd className="mt-1 font-light text-muted">{siteConfig.contact.phone}</dd>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-brand border border-white/10 bg-canvas">
-                        <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <dt className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink/80">
-                          Office
-                        </dt>
-                        <dd className="mt-1 font-light text-muted">{siteConfig.contact.address}</dd>
-                      </div>
-                    </div>
-                  </dl>
-                </div>
-              </Reveal>
-            </div>
+    <form ref={form} className="contact-form" method="post" onSubmit={submit} noValidate aria-busy={state === 'sending'}>
+      {fields.map(({ name, label, type, autoComplete, options, rows, required }) => {
+        const Field = options ? 'select' : rows ? 'textarea' : 'input';
+        const fieldId = `${id}-${name}`;
+        return (
+          <div key={name} className={`form-field form-field--${name}`}>
+            <label htmlFor={fieldId}>{label}</label>
+            <Field
+              className="field-input"
+              id={fieldId}
+              name={name}
+              type={Field === 'input' ? type || 'text' : undefined}
+              rows={rows}
+              autoComplete={autoComplete}
+              required={required}
+              maxLength={fieldLimits[name]}
+              value={values[name]}
+              disabled={state === 'sending'}
+              aria-invalid={Boolean(errors[name])}
+              aria-describedby={errors[name] ? `${fieldId}-error` : undefined}
+              onChange={(event) => {
+                requestId.current = null;
+                setValues({ ...values, [name]: event.target.value });
+                if (errors[name]) setErrors({ ...errors, [name]: '' });
+              }}
+            >
+              {options?.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+            </Field>
+            {errors[name] && <p id={`${fieldId}-error`} className="field-error" role="alert">{errors[name]}</p>}
           </div>
-        </Container>
-      </section>
-    </>
+        );
+      })}
+      <div hidden><label>Leave empty <input name="website" autoComplete="off" tabIndex={-1} /></label></div>
+      <div className="contact-actions">
+        <Button type="submit" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send inquiry'} <ArrowUpRight size={17} aria-hidden="true" /></Button>
+        <p className="form-help">We use your details to respond to this inquiry.</p>
+      </div>
+      {error && (
+        <div className="contact-feedback">
+          <p role="alert">{error}</p>
+          <button className="text-link" type="button" onClick={() => {
+            if (Object.keys(validateInquiry(values).errors).length === 0) setState('draft');
+            else setError('Complete the required fields to prepare your email draft.');
+          }}>Prepare an email draft</button>
+        </div>
+      )}
+    </form>
+  );
+}
+
+export default function Contact() {
+  const [params] = useSearchParams();
+  const topic = params.get('topic');
+  const initialType = inquiryTypes.some(({ id }) => id === topic) ? topic : '';
+  const initialVenture = findBrand(params.get('venture'))?.id ?? '';
+  const { contact } = siteConfig;
+
+  return (
+    <section className="section page-start section--paper corporate-contact">
+      <Container>
+        <SectionHeading as="h1" eyebrow="Contact KGT Ventures" title="Get in touch."
+          description="Talk to us about a partnership, distribution opportunity, or one of our ventures." />
+        <div className="contact-layout">
+          <div className="contact-form-panel">
+            <h2>Send an inquiry</h2>
+            <ContactForm key={`${initialType}/${initialVenture}`} initialType={initialType} initialVenture={initialVenture} />
+          </div>
+          <aside className="contact-aside">
+            <h2>Contact details</h2>
+            <dl>
+              <div>
+                <dt><Mail size={18} aria-hidden="true" /> Email</dt>
+                <dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd>
+              </div>
+              <div>
+                <dt><MapPin size={18} aria-hidden="true" /> Based in</dt>
+                <dd>{contact.address}</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </Container>
+    </section>
   );
 }

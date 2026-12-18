@@ -1,134 +1,79 @@
-/**
- * Central site configuration for KGT Ventures.
- * Replace placeholder values (marked with PLACEHOLDER) before production launch.
- */
 export const siteConfig = {
   name: "KGT Ventures",
   legalName: "Kunal Gupta Technologies",
-  tagline: "Building Loved Indian Brands",
+  tagline: "Building Ventures. Creating Value.",
   description:
-    "KGT Ventures (Kunal Gupta Technologies) is an Indian consumer brand house building and scaling thoughtful, enduring consumer brands.",
-  themeColor: "#0f0f10",
-  logo: "/kgt-logo.png",
-  // PLACEHOLDER: Update with your production domain
-  siteUrl: "https://kgtventures.com",
-  ogImage: "/kgt-logo.png",
+    "KGT Ventures is an independent Indian parent group based in Ranchi, building and growing distinct consumer brands across fashion, regional food, and future categories.",
+  themeColor: "#19110e",
 
   navLinks: [
     { label: "Home", to: "/" },
-    { label: "About", to: "/about" },
-    { label: "Brands", to: "/brands" },
+    { label: "About us", to: "/about" },
+    { label: "Our ventures", to: "/brands" },
+    { label: "Vision & mission", to: "/about#vision" },
     { label: "Founder", to: "/founder" },
     { label: "Contact", to: "/contact" },
   ],
 
-  footerLinks: [
-    { label: "Home", to: "/" },
-    { label: "About", to: "/about" },
-    { label: "Brands", to: "/brands" },
-    { label: "Founder", to: "/founder" },
-    { label: "Contact", to: "/contact" },
-    // PLACEHOLDER: Replace with dedicated Privacy & Terms pages when published
-    { label: "Privacy", to: "/contact?topic=privacy", isPlaceholder: true },
-    { label: "Terms", to: "/contact?topic=terms", isPlaceholder: true },
-  ],
-
-  // PLACEHOLDER: Update marquee labels as needed
-  trustStrip: [
-    "Brand House",
-    "Quality-First",
-    "India-Rooted",
-    "D2C Innovation",
-    "Craft & Heritage",
-    "Thoughtful Ventures",
-  ],
-
-  // PLACEHOLDER: Update key highlight stats
-  metrics: [
-    { value: "03", label: "Ventures & Counting" },
-    { value: "India", label: "Rooted Craft" },
-    { value: "D2C", label: "Modern Commerce" },
-  ],
-
-  // Hero floating showcase cards (Food, Fashion, Technology)
-  heroShowcase: [
-    {
-      num: "01",
-      label: "Food",
-      title: "Culinary Craft",
-      image: "/hero-food.jpg",
-    },
-    {
-      num: "02",
-      label: "Fashion",
-      title: "Heritage Textiles",
-      image: "/hero-fashion.jpg",
-    },
-    {
-      num: "03",
-      label: "Technology",
-      title: "Modern Hardware",
-      image: "/hero-tech.jpg",
-    },
-  ],
-
-  // Data-driven Gallery / Inventory items (add new objects here to display more photos)
   galleryItems: [
     {
       id: "kavvi-luxury-saree",
       title: "KAVVI — The Silence of True Luxury",
       category: "Fashion · Handloom Silk",
-      edition: "Signature Archive · 01",
       description:
         "Editorial lookbook showcase featuring woven copper-rose and magenta silk drapes crafted with timeless Indian artistry.",
-      image: "/gallery-kavvi.jpg",
+      image: "/images/gallery-kavvi-760.webp",
+      thumbnail: "/images/gallery-kavvi-360.webp",
+      preview: "/images/gallery-kavvi-480.webp",
     },
     {
       id: "kavvi-elegant-timeless",
       title: "Elegant. Timeless.",
       category: "Fashion · Crimson Organza",
-      edition: "Heritage Edit · 02",
       description:
         "Sheer crimson organza accented with antique zari borders and handcrafted motif work, framed in warm palace architecture.",
-      image: "/gallery-kavvi-timeless.webp",
+      image: "/images/gallery-kavvi-timeless-760.webp",
+      thumbnail: "/images/gallery-kavvi-timeless-360.webp",
+      preview: "/images/gallery-kavvi-timeless-480.webp",
     },
     {
       id: "kavvi-born-of-stillness",
       title: "Elegance Born of Stillness",
       category: "Fashion · Antique Gold Brocade",
-      edition: "Heritage Edit · 03",
       description:
         "Rich gold-woven brocade paired with a deep vermilion border—celebrating quiet poise and traditional Indian weave.",
-      image: "/gallery-kavvi-stillness.webp",
+      image: "/images/gallery-kavvi-stillness-760.webp",
+      thumbnail: "/images/gallery-kavvi-stillness-360.webp",
+      preview: "/images/gallery-kavvi-stillness-480.webp",
     },
     {
       id: "kavvi-benchmark-of-poise",
       title: "The Benchmark of Poise",
       category: "Fashion · Olive & Gold Silk",
-      edition: "Modern Connoisseur · 04",
       description:
         "Luminous olive-champagne silk patterned with geometric zari checks, tailored for the modern connoisseur.",
-      image: "/gallery-kavvi-poise.webp",
+      image: "/images/gallery-kavvi-poise-760.webp",
+      thumbnail: "/images/gallery-kavvi-poise-360.webp",
+      preview: "/images/gallery-kavvi-poise-480.webp",
     },
   ],
 
   founder: {
     name: "Kunal Gupta",
     role: "Founder & CEO",
-    age: "Age 22",
     location: "Ranchi, Jharkhand",
     shortLocation: "Ranchi, India",
     company: "KGT Pvt. Ltd.",
     backedBy: "MBT Ventures",
-    focus: "Backed by MBT Ventures ($60M+ AUM)",
-    image: "/kunal-gupta.jpg",
+    image: "/images/kunal-gupta-760.webp",
+    imageSmall: "/images/kunal-gupta-420.webp",
     quote:
       "Coming from Ranchi, I've seen how deeply our culture is rooted in craftsmanship. I want to transform that heritage into globally recognized brands.",
     shortBio:
-      "At 22, Kunal launched KGT Ventures to build premium D2C brands that honour Indian craftsmanship. Backed by MBT Ventures ($60M+ AUM), his vision: make Indian-made luxury globally admired.",
+      "Kunal Gupta founded KGT Ventures in Ranchi with a focus on building Indian consumer brands that honour local craftsmanship and reach customers directly.",
     story: [
       "At 22, Kunal Gupta launched KGT Ventures with a clear observation: India produces world-class food, textiles, and jewellery — but most reach consumers without the branding they deserve.",
-      "MBT Ventures — managing over $60M in assets — backed his vision. Under his leadership, three brands now serve the Indian consumer: Nivala Food (authentic snacks), Kavvi Sarees (kavvi.in), and Kartushi (statement jewellery).",
+      "KGT Ventures brings together Kavvi Sarees and Nivala Food. Its next venture, Uphaarly, is in development.",
       "His approach is systematic: find untapped potential, build emotionally resonant brands, scale with D2C distribution. Not chasing trends — building things that last.",
     ],
     pillars: [
@@ -165,19 +110,9 @@ export const siteConfig = {
           "Kunal Gupta Technologies Pvt. Ltd. registered as a D2C brand venture.",
       },
       {
-        label: "MBT Ventures Backs KGT",
-        description:
-          "Global investment firm ($60M+ AUM) validates the vision.",
-      },
-      {
         label: "Kavvi Sarees Launches",
         description:
           "First brand debuts on kavvi.in with curated Banarasi, organza & silk collections.",
-      },
-      {
-        label: "Kartushi Enters Market",
-        description:
-          "Premium jewellery brand launches — statement pieces, bridal collections.",
       },
       {
         label: "Nivala Food Begins",
@@ -187,20 +122,10 @@ export const siteConfig = {
     ],
   },
 
-  // Contact details
   contact: {
     email: "kgtventures2112@gmail.com",
-    // PLACEHOLDER: Replace with actual phone & office address
-    phone: "+91 98000 00000",
-    address: "India",
+    address: "Ranchi, Jharkhand, India",
   },
-
-  // PLACEHOLDER: Replace with actual social profile URLs
-  socialLinks: [
-    { name: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
-    { name: "Instagram", href: "https://instagram.com", icon: "instagram" },
-    { name: "X", href: "https://x.com", icon: "twitter" },
-  ],
 
   copyright: "© 2026 KGT Ventures. All rights reserved.",
 };

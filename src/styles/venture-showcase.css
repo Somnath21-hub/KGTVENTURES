@@ -1,0 +1,218 @@
+.ecosystem-node, .ecosystem-preview, .portfolio-slide {
+  --venture-highlight: #f7c18c;
+  --venture-glow: #ab644a41;
+  --venture-paper: #f7e4d9;
+  --venture-ink: #753f30;
+}
+:is(.ecosystem-node, .ecosystem-preview, .portfolio-slide)[data-venture="nivala-food"] {
+  --venture-highlight: #efdc94;
+  --venture-glow: #8d82474d;
+  --venture-paper: #f0ead4;
+  --venture-ink: #56501f;
+}
+:is(.ecosystem-node, .ecosystem-preview, .portfolio-slide)[data-venture="uphaarly"] {
+  --venture-highlight: #f3c0d9;
+  --venture-glow: #aa648e46;
+  --venture-paper: #f1e1e8;
+  --venture-ink: #75435e;
+}
+
+.venture-ecosystem {
+  background: radial-gradient(ellipse at 40% 0%, #492b21 0%, transparent 65%), #211511;
+}
+.ecosystem-diagram {
+  margin-top: clamp(1.6rem, 4.25vw, 3.8rem);
+  padding: clamp(.95rem, 3.2vw, 3rem);
+  border: 1px solid #90654f83;
+  border-radius: .85rem;
+  background: #1c110f;
+  box-shadow: 0 1.5rem 4rem #140a0742;
+}
+.ecosystem-map {
+  --branch-space: 1.55rem;
+  --branch-line: #90684e;
+  --node-gap: clamp(.55rem, 1.8vw, 1.5rem);
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--branch-space) * 2);
+  padding: clamp(.4rem, 1.5vw, 1.35rem) 0 clamp(1.15rem, 2.8vw, 2.35rem);
+  background: radial-gradient(ellipse at 50% 16%, #b8754130, transparent 64%);
+}
+.ecosystem-parent {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: .27rem;
+  min-width: min(100%, 12rem);
+  padding: .7rem 1.3rem;
+  border: 1px solid #b78869;
+  border-radius: .55rem;
+  background: linear-gradient(150deg, #39261b, #2c1b16);
+}
+.ecosystem-parent img { width: clamp(4.5rem, 7vw, 6.25rem); }
+.ecosystem-parent span { display: flex; align-items: center; gap: .42rem; color: var(--gold); font-size: .77rem; font-weight: 750; }
+.ecosystem-parent:hover { border-color: var(--gold); }
+.ecosystem-parent::after, .ecosystem-node::before, .ecosystem-node::after, .ecosystem-branches::before {
+  position: absolute;
+  background: var(--branch-line);
+  pointer-events: none;
+}
+.ecosystem-parent::after {
+  content: '';
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: var(--branch-space);
+}
+.ecosystem-branches {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: var(--node-gap);
+}
+.ecosystem-node {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(.4rem, 1.1vw, .75rem);
+  min-height: 3.8rem;
+  padding: .5rem .75rem;
+  border: 1px solid #8a634f;
+  border-radius: .5rem;
+  background: #2b1c17;
+  color: #faecdf;
+  text-align: left;
+  font-size: clamp(.77rem, 1.25vw, .98rem);
+  font-weight: 750;
+  line-height: 1.25;
+  transition: background .22s ease, border-color .22s ease;
+}
+.ecosystem-node[data-venture="future"] { border-style: dashed; }
+.ecosystem-node svg { color: var(--venture-highlight); }
+.ecosystem-node:hover, .ecosystem-node[aria-selected="true"] { border-color: var(--venture-highlight); }
+.ecosystem-node[aria-selected="true"] { background: linear-gradient(125deg, var(--venture-glow), transparent), #332119; box-shadow: inset 0 -2px var(--venture-highlight); }
+.ecosystem-node::before { content: ''; bottom: 100%; left: 50%; width: 1px; height: var(--branch-space); }
+.ecosystem-node:not(:last-child)::after { content: ''; bottom: calc(100% + var(--branch-space)); left: 50%; width: calc(100% + var(--node-gap) + 2px); height: 1px; }
+.ecosystem-node[aria-selected="true"]::before { background: var(--venture-highlight); }
+.ecosystem-preview {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem clamp(1rem, 5vw, 5rem);
+  min-height: 10.75rem;
+  padding: clamp(1rem, 2.6vw, 2.25rem) clamp(1.15rem, 3.4vw, 3.25rem);
+  border: 1px solid #916e5b;
+  border-inline-start: 3px solid var(--venture-highlight);
+  border-radius: .45rem;
+  background: radial-gradient(ellipse at 0% 0%, var(--venture-glow), transparent 76%), #2b1b17;
+}
+.ecosystem-preview .eyebrow, .ecosystem-preview .text-link { color: var(--venture-highlight); }
+.ecosystem-preview h3 { margin-top: .2rem; color: #fff1e3; font-size: clamp(2.15rem, 4.2vw, 4.45rem); letter-spacing: -.04em; line-height: 1; text-wrap: initial; }
+.ecosystem-preview-story { max-width: 47ch; color: var(--muted); font-size: .95rem; }
+.ecosystem-preview-story .text-link { margin-top: .2rem; }
+
+.portfolio-showcase { margin-top: clamp(1.15rem, 3.5vw, 3rem); }
+.portfolio-controls {
+  display: grid;
+  grid-template-columns: auto minmax(1rem, 1fr) auto;
+  align-items: center;
+  gap: clamp(.8rem, 2.4vw, 1.65rem);
+  min-height: 3.45rem;
+  margin-bottom: .8rem;
+  padding-block: .3rem;
+}
+.portfolio-position { min-width: 3ch; color: var(--ink); font-size: .88rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.portfolio-position > [aria-hidden] { padding-inline: .1rem; color: var(--muted); }
+.portfolio-progress, .portfolio-arrows { display: flex; gap: .45rem; }
+.portfolio-progress span { width: 100%; height: 2px; background: #bda58f; }
+.portfolio-progress [data-current="true"] { background: var(--gold); }
+.portfolio-arrows { flex-wrap: nowrap; }
+.portfolio-arrows .icon-button { background: #fcf4e9; }
+.portfolio-play { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-width: 4.65rem; min-height: 2.75rem; padding: .25rem .55rem; border: 1px solid var(--control-line); border-radius: 2rem; background: #fcf4e9; color: var(--ink); font-size: .8rem; font-weight: 600; transition: background .2s ease, color .2s ease; }
+.portfolio-arrows button:hover:not([aria-disabled="true"]) { background: var(--gold); color: var(--contrast-on-accent); }
+.portfolio-arrows button[aria-disabled="true"] { background: transparent; color: var(--muted); cursor: default; }
+.portfolio-track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: clamp(.7rem, 1.4vw, 1.25rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.portfolio-track::-webkit-scrollbar { display: none; }
+.portfolio-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #b69d87;
+  border-radius: .75rem;
+  background: var(--venture-paper);
+  scroll-snap-align: start;
+  --gold: var(--venture-ink);
+}
+.portfolio-photo { position: relative; min-height: clamp(22rem, 40vw, 38rem); overflow: hidden; background: #523323; }
+.portfolio-photo picture, .portfolio-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portfolio-photo img { object-fit: cover; }
+.portfolio-slide[data-venture="kavvi-sarees"] img { object-position: center top; }
+.portfolio-slide[data-venture="nivala-food"] img { object-position: center 54%; }
+.portfolio-slide[data-venture="uphaarly"] .portfolio-photo { background: radial-gradient(ellipse at 50% 38%, #593a50, #271820 80%); }
+.portfolio-slide[data-venture="uphaarly"] img { inset: 8%; width: 84%; height: 84%; object-fit: contain; }
+.portfolio-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.25rem, 4.25vw, 4.6rem);
+  background: radial-gradient(ellipse at 100% 0, #fff8ebad, transparent 75%);
+}
+.portfolio-copy h3 { margin: .6rem 0 .6rem; color: var(--ink); font-size: clamp(2.6rem, 5.1vw, 5.4rem); line-height: .93; letter-spacing: -.056em; text-wrap: initial; }
+.portfolio-description { max-width: 42ch; color: var(--muted); font-size: clamp(.9rem, 1.35vw, 1.06rem); }
+.portfolio-offerings { display: flex; flex-wrap: wrap; gap: .25rem 1.35rem; margin-top: .85rem; padding-inline-start: .9rem; color: var(--venture-ink); font-size: .8rem; font-weight: 750; }
+.portfolio-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; margin-top: clamp(.95rem, 3vw, 2.35rem); padding-top: .85rem; border-top: 1px solid #a68a75; }
+.portfolio-action { display: inline-flex; align-items: center; justify-content: space-between; gap: .65rem; min-height: 2.9rem; padding: .55rem .8rem; border-radius: .36rem; background: var(--venture-ink); color: #fff7eb; font-size: .8rem; font-weight: 800; transition: background .2s ease; }
+.portfolio-action:hover { background: #2d1c14; }
+.portfolio-track:focus-visible { outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ecosystem-diagram[data-connected] .ecosystem-node::before { animation: ecosystem-connect .65s ease-out both; }
+  .ecosystem-preview:not([hidden]) { animation: ecosystem-preview-in .27s ease-out both; }
+  @keyframes ecosystem-connect { from { opacity: .2; } }
+  @keyframes ecosystem-preview-in { from { opacity: .7; } }
+}
+
+@media (max-width: 759px) {
+  .venture-ecosystem .corporate-section-top { gap: .7rem; }
+  .ecosystem-map { --branch-space: .9rem; --node-gap: .65rem; }
+  .ecosystem-parent { gap: .16rem; min-width: 9.5rem; padding-block: .55rem; }
+  .ecosystem-branches { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ecosystem-branches::before { content: ''; top: calc(-1 * var(--branch-space)); bottom: 1.7rem; left: 50%; width: 1px; }
+  .ecosystem-node { justify-content: flex-start; min-height: 3.4rem; padding: .45rem .6rem; font-size: .78rem; }
+  .ecosystem-node svg { width: 17px; }
+  .ecosystem-node::before { inset: 50% auto auto 100%; width: calc(var(--node-gap) / 2 + 1px); height: 1px; }
+  .ecosystem-node:nth-child(even)::before { right: 100%; left: auto; }
+  .ecosystem-node::after { display: none; }
+  .ecosystem-preview { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .ecosystem-preview-story { font-size: .88rem; }
+  .portfolio-track { margin-inline-end: calc(-1 * var(--gutter)); padding-inline-end: var(--gutter); }
+  .portfolio-track:focus-visible { outline-offset: -2px; }
+  .portfolio-slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .portfolio-photo { min-height: 0; aspect-ratio: 1.43; }
+  .portfolio-copy { justify-content: flex-start; }
+  .portfolio-links { margin-top: auto; padding-top: 1rem; border: 0; }
+}
+
+@media (scripting: none) {
+  .ecosystem-map { gap: 0; }
+  .ecosystem-branches, .ecosystem-parent::after, .portfolio-controls { display: none; }
+  .ecosystem-preview[hidden] { display: grid !important; }
+  .ecosystem-preview + .ecosystem-preview { margin-top: .75rem; }
+  .portfolio-track { scrollbar-width: auto; }
+  .portfolio-track::-webkit-scrollbar { display: initial; }
+}

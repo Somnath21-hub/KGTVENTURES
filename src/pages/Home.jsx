@@ -467,30 +467,28 @@ export default function Home({ ready = true }) {
       </section>
 
       {/* 3. Horizontal Numbered Coupon Cards (replaces metrics strip) */}
-      <section className="relative bg-canvas/75 py-14 backdrop-blur-[2px] md:py-20">
+      <section id="coupons" className="relative bg-canvas/75 py-14 backdrop-blur-[2px] md:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.08)_0%,transparent_65%)]"
         />
-        <Container className="relative z-10">
-          <Reveal>
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
-                <span className="h-[1px] w-8 bg-accent/60" aria-hidden="true" />
-                <span>Festive Privileges &middot; Coupons 01&ndash;04</span>
-              </div>
-              <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-muted">
-                Click any card to copy code
-              </p>
+        <div className="relative z-10 mx-auto w-full max-w-[1680px] px-5 sm:px-8 lg:px-10">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
+              <span className="h-[1px] w-8 bg-accent/60" aria-hidden="true" />
+              <span>Festive Privileges &middot; Coupons 01&ndash;04</span>
             </div>
-          </Reveal>
+            <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-muted">
+              Click any card to copy code
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {(siteConfig.coupons || []).map((coupon, idx) => (
-              <CouponCard key={coupon.code} coupon={coupon} index={idx} />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:gap-7">
+            {(siteConfig.coupons || []).map((coupon) => (
+              <CouponCard key={coupon.code} coupon={coupon} />
             ))}
           </div>
-        </Container>
+        </div>
       </section>
 
       <div className="glow-divider" aria-hidden="true" />

@@ -96,12 +96,24 @@ export default function Hero({ ready = true }) {
   return (
     <section
       ref={heroRef}
-      className="relative z-10 flex min-h-[92vh] items-center overflow-hidden pb-16 pt-28 sm:min-h-[95vh] sm:pb-28 sm:pt-36"
+      className="relative z-10 flex min-h-[92vh] items-center overflow-hidden bg-canvas pb-16 pt-28 sm:min-h-[95vh] sm:pb-28 sm:pt-36"
     >
-      {/* Subtle radial readability vignette behind headline */}
+      {/* Full-bleed Hero showcase image with editorial readability scrims */}
+      {siteConfig.heroBgImage && (
+        <img
+          src={siteConfig.heroBgImage}
+          alt="KGT Ventures luxury Indian sarees, gourmet dry fruits, and festive gift curation"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+          loading="eager"
+        />
+      )}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_24%_50%,rgba(15,15,16,0.78)_0%,rgba(15,15,16,0.32)_60%,rgba(15,15,16,0.82)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f0f10]/95 via-[#0f0f10]/70 to-[#0f0f10]/45"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f0f10] via-transparent to-[#0f0f10]/75"
       />
 
       <Container className="relative z-10">

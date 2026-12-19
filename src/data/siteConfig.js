@@ -51,6 +51,7 @@ export const siteConfig = {
   ],
 
   // Hero floating showcase cards (Food, Fashion, Technology)
+  heroBgImage: "/hero-bg.jpg",
   heroShowcase: [
     {
       num: "01",

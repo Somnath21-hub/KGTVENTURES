@@ -3,8 +3,8 @@ import { Check, Copy } from 'lucide-react';
 import Reveal from './Reveal';
 
 /**
- * Interactive numbered coupon card matching the gold-bordered glass metric card
- * aesthetic while framing the cleaned 4:3 offer card artwork.
+ * Compact interactive numbered coupon card designed for horizontal 4-column
+ * alignment, framing each cleaned 4:3 coupon visual inside a gold-bordered shell.
  */
 export default function CouponCard({ coupon, index }) {
   const [copied, setCopied] = useState(false);
@@ -19,20 +19,20 @@ export default function CouponCard({ coupon, index }) {
 
   return (
     <Reveal delay={index * 0.06}>
-      <article className="group relative flex flex-col overflow-hidden rounded-brand border border-accent/25 bg-gradient-to-b from-white/[0.06] via-[#151518]/90 to-[#0e0e11]/95 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_40px_rgba(212,175,55,0.08)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-accent/65 hover:shadow-[0_28px_70px_rgba(0,0,0,0.75),0_0_55px_rgba(212,175,55,0.2)] sm:p-4">
+      <article className="group relative flex flex-col overflow-hidden rounded-brand border border-accent/25 bg-gradient-to-b from-white/[0.06] via-[#151518]/90 to-[#0e0e11]/95 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_36px_rgba(212,175,55,0.08)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-accent/65 hover:shadow-[0_26px_65px_rgba(0,0,0,0.75),0_0_48px_rgba(212,175,55,0.2)] sm:p-3">
         {/* Top specular hairline */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-accent/70 to-transparent"
         />
 
-        {/* Numbered card header */}
-        <div className="mb-3 flex items-center justify-between gap-3 px-1">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-accent/45 bg-accent/15 font-sans text-[11px] font-bold tracking-[0.14em] text-accent">
+        {/* Compact numbered header */}
+        <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px] border border-accent/45 bg-accent/15 font-sans text-[10px] font-bold tracking-[0.12em] text-accent">
               {coupon.num}
             </span>
-            <span className="truncate font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/80">
+            <span className="truncate font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-ink/80">
               {coupon.category}
             </span>
           </div>
@@ -41,7 +41,7 @@ export default function CouponCard({ coupon, index }) {
             type="button"
             onClick={handleCopy}
             aria-label={`Copy coupon code ${coupon.code}`}
-            className={`inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-[5px] border px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               copied
                 ? 'border-accent bg-accent text-ink-dark'
                 : 'border-white/15 bg-white/[0.04] text-accent hover:border-accent/60 hover:bg-accent/10'
@@ -49,19 +49,19 @@ export default function CouponCard({ coupon, index }) {
           >
             {copied ? (
               <>
-                <Check className="h-3 w-3" aria-hidden="true" />
+                <Check className="h-2.5 w-2.5" aria-hidden="true" />
                 Copied
               </>
             ) : (
               <>
-                <Copy className="h-3 w-3" aria-hidden="true" />
+                <Copy className="h-2.5 w-2.5" aria-hidden="true" />
                 {coupon.code}
               </>
             )}
           </button>
         </div>
 
-        {/* Framed coupon card visual */}
+        {/* Framed 4:3 coupon graphic */}
         <button
           type="button"
           onClick={handleCopy}
@@ -72,7 +72,7 @@ export default function CouponCard({ coupon, index }) {
             src={coupon.image}
             alt={`Coupon ${coupon.num}: ${coupon.title} — Use code ${coupon.code}`}
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transform-none"
+            className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
           />
         </button>
       </article>

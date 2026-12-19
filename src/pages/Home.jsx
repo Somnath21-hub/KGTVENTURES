@@ -52,88 +52,6 @@ const APPROACH_PILLARS = [
 ];
 
 /**
- * Interactive 3D glowing metric card with perspective tilt, cursor-tracking gold spotlight,
- * top specular edge highlight, and 3D-extruded typography.
- */
-function Metric3DCard({ metric, index }) {
-  const shouldReduceMotion = useReducedMotion();
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, hovered: false });
-
-  const handleMouseMove = (e) => {
-    if (shouldReduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    setTilt({
-      rx: (0.5 - py) * 12,
-      ry: (px - 0.5) * 14,
-      mx: px * 100,
-      my: py * 100,
-      hovered: true,
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0, mx: 50, my: 50, hovered: false });
-  };
-
-  return (
-    <Reveal delay={index * 0.08}>
-      <div style={{ perspective: '1000px' }}>
-        <motion.div
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  rotateX: tilt.rx,
-                  rotateY: tilt.ry,
-                  y: tilt.hovered ? -6 : 0,
-                }
-          }
-          transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          style={{ transformStyle: 'preserve-3d' }}
-          className="group relative overflow-hidden rounded-brand border border-accent/25 bg-gradient-to-b from-white/[0.06] via-[#151518]/90 to-[#0e0e11]/95 p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_40px_rgba(212,175,55,0.08)] backdrop-blur-xl transition-colors duration-500 hover:border-accent/60 hover:shadow-[0_28px_70px_rgba(0,0,0,0.75),0_0_55px_rgba(212,175,55,0.22)] md:p-12"
-        >
-          {/* Top specular gold edge highlight */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-accent/75 to-transparent"
-          />
-
-          {/* Ambient 3D inner gold aura */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(212,175,55,0.14)_0%,transparent_70%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100"
-          />
-
-          {/* Cursor-following dynamic gold spotlight */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-            style={{
-              opacity: tilt.hovered ? 1 : 0,
-              background: `radial-gradient(240px circle at ${tilt.mx}% ${tilt.my}%, rgba(212, 175, 55, 0.24), transparent 72%)`,
-            }}
-          />
-
-          {/* 3D floating content layer */}
-          <div className="relative z-10" style={{ transform: 'translateZ(26px)' }}>
-            <p className="font-serif text-4xl font-medium tracking-tight text-ink drop-shadow-[0_0_24px_rgba(212,175,55,0.42)] md:text-5xl">
-              {metric.value}
-            </p>
-            <p className="mt-3.5 font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-accent">
-              {metric.label}
-            </p>
-          </div>
-        </motion.div>
-      </div>
-    </Reveal>
-  );
-}
-
-/**
  * Creative, interactive 2-column studio blueprint for "How we build brands".
  */
 function ApproachShowcase() {
@@ -548,45 +466,30 @@ export default function Home({ ready = true }) {
         </div>
       </section>
 
-      {/* 3. Key Metrics Strip & Numbered Coupons */}
-      <section className="relative bg-canvas/75 py-16 backdrop-blur-[2px] md:py-24">
+      {/* 3. Horizontal Numbered Coupon Cards (replaces metrics strip) */}
+      <section className="relative bg-canvas/75 py-14 backdrop-blur-[2px] md:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.08)_0%,transparent_65%)]"
         />
         <Container className="relative z-10">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:gap-7">
-            {siteConfig.metrics.map((metric, idx) => (
-              <Metric3DCard key={metric.label} metric={metric} index={idx} />
+          <Reveal>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
+                <span className="h-[1px] w-8 bg-accent/60" aria-hidden="true" />
+                <span>Festive Privileges &middot; Coupons 01&ndash;04</span>
+              </div>
+              <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-muted">
+                Click any card to copy code
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {(siteConfig.coupons || []).map((coupon, idx) => (
+              <CouponCard key={coupon.code} coupon={coupon} index={idx} />
             ))}
           </div>
-
-          {siteConfig.coupons?.length > 0 && (
-            <div className="mt-14 border-t border-white/[0.08] pt-12 md:mt-16 md:pt-14">
-              <Reveal>
-                <div className="flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <div className="inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
-                      <span className="h-[1px] w-8 bg-accent/60" aria-hidden="true" />
-                      <span>Festive Privileges</span>
-                    </div>
-                    <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
-                      Exclusive Brand Coupons
-                    </h2>
-                  </div>
-                  <p className="font-sans text-xs uppercase tracking-[0.2em] text-muted">
-                    Click any card to copy code
-                  </p>
-                </div>
-              </Reveal>
-
-              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-                {siteConfig.coupons.map((coupon, idx) => (
-                  <CouponCard key={coupon.code} coupon={coupon} index={idx} />
-                ))}
-              </div>
-            </div>
-          )}
         </Container>
       </section>
 

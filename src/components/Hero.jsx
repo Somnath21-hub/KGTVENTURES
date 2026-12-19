@@ -50,29 +50,45 @@ export default function Hero({ ready = true }) {
   return (
     <section
       ref={heroRef}
-      className="relative z-10 flex min-h-[92vh] items-center overflow-hidden bg-canvas pb-16 pt-28 sm:min-h-[95vh] sm:pb-28 sm:pt-36"
+      className="relative z-10 flex flex-col overflow-hidden bg-canvas pb-12 pt-20 md:min-h-[95vh] md:flex-row md:items-center md:pb-28 md:pt-36"
     >
-      {/* Full-bleed Hero showcase image */}
+      {/* Mobile-only full-frame uncropped hero image */}
+      {siteConfig.heroBgImage && (
+        <div className="relative w-full overflow-hidden md:hidden">
+          <img
+            src={siteConfig.heroBgImage}
+            alt="KGT Ventures luxury Indian sarees, gourmet dry fruits, and festive gift curation"
+            className="block aspect-video w-full bg-[#140d0f] object-contain"
+            loading="eager"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#0f0f10] to-transparent"
+          />
+        </div>
+      )}
+
+      {/* Desktop full-bleed Hero showcase image */}
       {siteConfig.heroBgImage && (
         <img
           src={siteConfig.heroBgImage}
           alt="KGT Ventures luxury Indian sarees, gourmet dry fruits, and festive gift curation"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[65%_center] opacity-85 sm:object-center sm:opacity-90"
+          className="pointer-events-none hidden h-full w-full object-cover object-center opacity-90 md:absolute md:inset-0 md:block"
           loading="eager"
         />
       )}
 
-      {/* Directional left & vertical edge scrims for headline contrast while keeping showcase vivid */}
+      {/* Desktop directional left & vertical edge scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0f0f10]/85 via-[#0f0f10]/35 to-transparent"
+        className="pointer-events-none hidden bg-gradient-to-r from-[#0f0f10]/85 via-[#0f0f10]/35 to-transparent md:absolute md:inset-0 md:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f0f10] via-transparent to-[#0f0f10]/50"
+        className="pointer-events-none hidden bg-gradient-to-t from-[#0f0f10] via-transparent to-[#0f0f10]/50 md:absolute md:inset-0 md:block"
       />
 
-      <Container className="relative z-10">
+      <Container className="relative z-10 pt-5 md:pt-0">
         <div className="grid grid-cols-1 items-center lg:grid-cols-12">
           {/* Left: Headline & Actions */}
           <div className="lg:col-span-7">

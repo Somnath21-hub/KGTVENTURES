@@ -70,12 +70,12 @@ function FounderPortrait3D({ founder, initials }) {
 
         {/* Mid layer: Main framed portrait */}
         <div className="relative overflow-hidden rounded-brand border border-accent/45 bg-card shadow-[0_32px_85px_rgba(0,0,0,0.8)]">
-          <div className="aspect-[3/4] overflow-hidden">
+          <div className="aspect-[2/3] overflow-hidden">
             {founder.image ? (
               <img
                 src={founder.image}
                 alt={`${founder.name} — ${founder.role}`}
-                className="h-full w-full object-cover object-top transition-transform duration-700"
+                className="h-full w-full object-cover object-[50%_36%] transition-transform duration-700"
                 loading="eager"
               />
             ) : (

@@ -295,12 +295,12 @@ function FounderSpotlight({ founder, initials }) {
               />
 
               <div className="relative overflow-hidden rounded-brand border border-accent/40 bg-card shadow-[0_26px_65px_rgba(0,0,0,0.75)]">
-                <div className="aspect-[3/4] overflow-hidden">
+                <div className="aspect-[2/3] overflow-hidden">
                   {founder.image ? (
                     <img
                       src={founder.image}
                       alt={`${founder.name} — ${founder.role}`}
-                      className="h-full w-full object-cover object-top transition-transform duration-700"
+                      className="h-full w-full object-cover object-[50%_36%] transition-transform duration-700"
                       loading="lazy"
                     />
                   ) : (

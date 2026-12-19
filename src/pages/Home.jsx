@@ -10,6 +10,7 @@ import Hero from '../components/Hero';
 import SectionHeading from '../components/SectionHeading';
 import BrandGrid from '../components/BrandGrid';
 import GallerySection from '../components/GallerySection';
+import CouponCard from '../components/CouponCard';
 import NotifyForm from '../components/NotifyForm';
 import Button from '../components/Button';
 import Reveal from '../components/Reveal';
@@ -547,7 +548,7 @@ export default function Home({ ready = true }) {
         </div>
       </section>
 
-      {/* 3. Key Metrics Strip (3D Glowing Tiles) */}
+      {/* 3. Key Metrics Strip & Numbered Coupons */}
       <section className="relative bg-canvas/75 py-16 backdrop-blur-[2px] md:py-24">
         <div
           aria-hidden="true"
@@ -559,6 +560,33 @@ export default function Home({ ready = true }) {
               <Metric3DCard key={metric.label} metric={metric} index={idx} />
             ))}
           </div>
+
+          {siteConfig.coupons?.length > 0 && (
+            <div className="mt-14 border-t border-white/[0.08] pt-12 md:mt-16 md:pt-14">
+              <Reveal>
+                <div className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <div className="inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-accent">
+                      <span className="h-[1px] w-8 bg-accent/60" aria-hidden="true" />
+                      <span>Festive Privileges</span>
+                    </div>
+                    <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+                      Exclusive Brand Coupons
+                    </h2>
+                  </div>
+                  <p className="font-sans text-xs uppercase tracking-[0.2em] text-muted">
+                    Click any card to copy code
+                  </p>
+                </div>
+              </Reveal>
+
+              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                {siteConfig.coupons.map((coupon, idx) => (
+                  <CouponCard key={coupon.code} coupon={coupon} index={idx} />
+                ))}
+              </div>
+            </div>
+          )}
         </Container>
       </section>
 

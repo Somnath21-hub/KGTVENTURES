@@ -50,6 +50,38 @@ export const siteConfig = {
     { value: "D2C", label: "Modern Commerce" },
   ],
 
+  // Data-driven Festive Privileges / Coupon Cards
+  coupons: [
+    {
+      num: "01",
+      category: "Dry Fruits & Foods",
+      title: "Enjoy 10% Off Above ₹299",
+      code: "SAVE10",
+      image: "/coupons/coupon-1.jpg",
+    },
+    {
+      num: "02",
+      category: "Festive Special",
+      title: "Unwrap 30% Off Everything",
+      code: "FEST30",
+      image: "/coupons/coupon-2.jpg",
+    },
+    {
+      num: "03",
+      category: "Candles & Gifting",
+      title: "10% Off Orders Above ₹299",
+      code: "GLOW10",
+      image: "/coupons/coupon-3.jpg",
+    },
+    {
+      num: "04",
+      category: "Saree Collection",
+      title: "Flat 30% Off Silk Sarees",
+      code: "SAREE30",
+      image: "/coupons/coupon-4.jpg",
+    },
+  ],
+
   // Hero floating showcase cards (Food, Fashion, Technology)
   heroBgImage: "/hero-bg.jpg",
   heroShowcase: [
